@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dev = process.argv.includes('--dev');
 const pages = process.argv.includes('--pages');
-const SITE = 'https://joo-ooh.github.io/orbit-hop/';
+const SITE = 'https://joo-ooh.github.io/bee-hop/';
 // the app bundle carries its own copy of the fonts; the Pages site uses the ones already in the repo
 const fontBase = pages ? 'resources/fonts/' : 'fonts/';
 const src = readFileSync(join(root, 'src/game.html'), 'utf8');

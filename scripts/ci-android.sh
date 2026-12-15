@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Android build used by .github/workflows/android.yml (also runs on any Linux/macOS machine with Node and Java 21).
-#   - test APK (operator mode on)   -> $OUT_DIR/orbit-hop-test.apk
-#   - Play bundle (operator mode off), only when ORBITHOP_KEYSTORE is set -> $OUT_DIR/orbit-hop-<code>.aab
+#   - test APK (operator mode on)   -> $OUT_DIR/bee-hop-test.apk
+#   - Play bundle (operator mode off), only when ORBITHOP_KEYSTORE is set -> $OUT_DIR/bee-hop-<code>.aab
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT_DIR="${OUT_DIR:-$PWD/dist}"
@@ -31,14 +31,14 @@ echo "== Test APK (operator mode on)"
 npm run build:dev
 npx cap sync android
 (cd android && ./gradlew --no-daemon assembleDebug)
-cp android/app/build/outputs/apk/debug/app-debug.apk "$OUT_DIR/orbit-hop-test.apk"
+cp android/app/build/outputs/apk/debug/app-debug.apk "$OUT_DIR/bee-hop-test.apk"
 
 if [ -n "${ORBITHOP_KEYSTORE:-}" ]; then
   echo "== Play bundle (operator mode off)"
   npm run build
   npx cap sync android
   (cd android && ./gradlew --no-daemon bundleRelease)
-  cp android/app/build/outputs/bundle/release/app-release.aab "$OUT_DIR/orbit-hop-${ORBITHOP_VERSION_CODE:-1}.aab"
+  cp android/app/build/outputs/bundle/release/app-release.aab "$OUT_DIR/bee-hop-${ORBITHOP_VERSION_CODE:-1}.aab"
 else
   echo "== No upload key: skipping the Play bundle"
 fi

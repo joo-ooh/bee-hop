@@ -1,8 +1,8 @@
 # Builds the Android app on every push to main (or by hand from the Actions tab).
 #
 # Outputs, under the run's "Artifacts":
-#   orbit-hop-test-apk      test build (operator mode ON), install it on your phone to play
-#   orbit-hop-release-aab   store build (operator mode OFF) for Google Play, only when the upload key secrets are set
+#   bee-hop-test-apk      test build (operator mode ON), install it on your phone to play
+#   bee-hop-release-aab   store build (operator mode OFF) for Google Play, only when the upload key secrets are set
 #
 # Upload key secrets (Settings > Secrets and variables > Actions), see RELEASE-ANDROID.md:
 #   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
@@ -65,11 +65,11 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: orbit-hop-test-apk
-          path: dist/orbit-hop-test.apk
+          name: bee-hop-test-apk
+          path: dist/bee-hop-test.apk
 
       - uses: actions/upload-artifact@v4
         if: env.ORBITHOP_KEYSTORE != ''
         with:
-          name: orbit-hop-release-aab
-          path: dist/orbit-hop-*.aab
+          name: bee-hop-release-aab
+          path: dist/bee-hop-*.aab

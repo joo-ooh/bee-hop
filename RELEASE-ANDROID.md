@@ -4,16 +4,16 @@ Android 앱은 **GitHub가 대신 빌드**해요. `main`에 올릴 때마다 Git
 
 ## 지금 바로 휴대폰에서 해보기
 
-1. https://github.com/joo-ooh/orbit-hop/actions 에서 가장 최근의 초록색 **Android build** 실행을 엽니다.
-2. 아래 **Artifacts**에서 `orbit-hop-test-apk`를 받아 압축을 풉니다.
-3. 안드로이드 폰으로 `orbit-hop-test.apk`를 옮겨 열고 설치합니다. "출처를 알 수 없는 앱" 설치를 한 번 허용해야 해요.
+1. https://github.com/joo-ooh/bee-hop/actions 에서 가장 최근의 초록색 **Android build** 실행을 엽니다.
+2. 아래 **Artifacts**에서 `bee-hop-test-apk`를 받아 압축을 풉니다.
+3. 안드로이드 폰으로 `bee-hop-test.apk`를 옮겨 열고 설치합니다. "출처를 알 수 없는 앱" 설치를 한 번 허용해야 해요.
 
 이 테스트 APK는 운영자 모드가 켜져 있어요. 메뉴에서 제목을 다섯 번 탭하면 열립니다. 스토어에 올리는 파일은 따로 만들어져요 (아래 4단계).
 
 ## 0. 준비물
 
 - **Google Play 개발자 계정** (1회 $25): https://play.google.com/console/signup. 신원 확인에 며칠 걸릴 수 있어요.
-- 개인정보처리방침 주소: https://joo-ooh.github.io/orbit-hop/privacy/
+- 개인정보처리방침 주소: https://joo-ooh.github.io/bee-hop/privacy/
 
 ## 1. 꼭 알아둘 것: 14일 비공개 테스트
 
@@ -43,7 +43,7 @@ keytool -genkeypair -v -keystore orbit-hop-upload.jks -alias upload \
 
 ## 4. GitHub에 업로드 키 등록
 
-https://github.com/joo-ooh/orbit-hop/settings/secrets/actions > **New repository secret**으로 네 개를 추가하세요.
+https://github.com/joo-ooh/bee-hop/settings/secrets/actions > **New repository secret**으로 네 개를 추가하세요.
 
 | 이름 | 값 |
 |---|---|
@@ -52,7 +52,7 @@ https://github.com/joo-ooh/orbit-hop/settings/secrets/actions > **New repository
 | `ANDROID_KEY_ALIAS` | `upload` (위 명령 그대로라면) |
 | `ANDROID_KEY_PASSWORD` | 키 비밀번호 |
 
-등록한 뒤 Actions 탭에서 **Android build > Run workflow**를 누르면, `orbit-hop-release-aab` 파일도 함께 만들어져요. 이게 Play Console에 올리는 파일이에요.
+등록한 뒤 Actions 탭에서 **Android build > Run workflow**를 누르면, `bee-hop-release-aab` 파일도 함께 만들어져요. 이게 Play Console에 올리는 파일이에요.
 
 ## 5. Play Console에 앱 만들기
 
@@ -62,7 +62,7 @@ https://github.com/joo-ooh/orbit-hop/settings/secrets/actions > **New repository
 
 1. **테스트 > 비공개 테스트 > 트랙 만들기**
 2. **테스터**: 1단계에서 모은 이메일로 목록을 만들어요.
-3. **새 버전 만들기**: `orbit-hop-release-aab`의 `.aab` 파일을 올립니다. Play 앱 서명 사용에 동의하세요.
+3. **새 버전 만들기**: `bee-hop-release-aab`의 `.aab` 파일을 올립니다. Play 앱 서명 사용에 동의하세요.
 4. 검토가 끝나면 테스터용 참여 링크가 생겨요. 테스터들에게 보내 주세요.
 5. **14일이 지나면** 대시보드에서 **프로덕션 액세스 신청**을 할 수 있어요.
 

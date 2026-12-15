@@ -55,9 +55,9 @@ App Store Connect의 각 칸에 그대로 붙여 넣을 수 있게 정리했어�
 
 | 항목 | 값 |
 |---|---|
-| 지원 URL (필수) | https://joo-ooh.github.io/orbit-hop/support/ |
-| 개인정보처리방침 URL (필수) | https://joo-ooh.github.io/orbit-hop/privacy/ |
-| 마케팅 URL (선택) | https://joo-ooh.github.io/orbit-hop/ (웹에서 바로 플레이) |
+| 지원 URL (필수) | https://joo-ooh.github.io/bee-hop/support/ |
+| 개인정보처리방침 URL (필수) | https://joo-ooh.github.io/bee-hop/privacy/ |
+| 마케팅 URL (선택) | https://joo-ooh.github.io/bee-hop/ (웹에서 바로 플레이) |
 
 ## 앱 개인정보 보호 (App Privacy)
 

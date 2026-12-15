@@ -12,12 +12,12 @@
 ## 1. 본인 정보로 바꾸기
 
 1. 앱 ID(번들 ID)는 **`com.oojoo.orbithop`**으로 정해져 있어요. `capacitor.config.json`과 Xcode 프로젝트에 이미 들어가 있고, 출시 후에는 바꿀 수 없어요.
-2. 개인정보처리방침(https://joo-ooh.github.io/orbit-hop/privacy/)과 지원 페이지(https://joo-ooh.github.io/orbit-hop/support/)는 GitHub Pages에 올라가 있어요. 문의 이메일을 바꾸려면 `privacy/index.html`과 `support/index.html`을 고치세요.
+2. 개인정보처리방침(https://joo-ooh.github.io/bee-hop/privacy/)과 지원 페이지(https://joo-ooh.github.io/bee-hop/support/)는 GitHub Pages에 올라가 있어요. 문의 이메일을 바꾸려면 `privacy/index.html`과 `support/index.html`을 고치세요.
 
 ## 2. Mac에서 프로젝트 열기
 
 ```bash
-cd orbit-hop
+cd bee-hop
 npm install
 npm run ios        # 스토어용으로 빌드하고 Xcode를 엽니다
 ```
@@ -84,8 +84,8 @@ https://appstoreconnect.apple.com > **앱** > **+** > **신규 앱**
 `store/listing.md`의 값을 각 칸에 붙여 넣으세요.
 
 - 스크린샷: `store/screenshots/`의 PNG 다섯 장 (iPhone 6.9")
-- 개인정보처리방침 URL: https://joo-ooh.github.io/orbit-hop/privacy/
-- 지원 URL: https://joo-ooh.github.io/orbit-hop/support/
+- 개인정보처리방침 URL: https://joo-ooh.github.io/bee-hop/privacy/
+- 지원 URL: https://joo-ooh.github.io/bee-hop/support/
 - 앱 개인정보 보호: "데이터를 수집하지 않음"
 - 빌드: 6단계에서 올린 빌드 선택
 - Game Center: 켜고 `orbithop.best` 리더보드 추가 (5-1단계)
