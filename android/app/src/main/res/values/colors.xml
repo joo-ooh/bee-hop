@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- the game background color, same as "--sky" in src/game.html -->
+    <!-- the game background color, same as the sky color in src/game.html -->
     <color name="garden_sky">#DCEBF2</color>
 </resources>
