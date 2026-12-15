@@ -88,7 +88,7 @@ App Store 상품 페이지 위쪽과 검색 결과에 나오는 큰 그림이에
 
 ## 심사 메모 (App Review Information > Notes)
 
-This is an offline game with no login. The app follows the device language (Korean on Korean devices, English otherwise). Tap "Play" ("게임 시작" in Korean) on the first screen, then tap anywhere to fly the bee to the next flower's ring. The leaderboard uses Game Center (leaderboard ID orbithop.best).
+This is an offline game with no login. The app follows the device language (Korean on Korean devices, English otherwise). Tap "Play" ("게임 시작" in Korean) on the first screen, then tap anywhere to fly the bee to the next flower's ring. The leaderboard uses Game Center (leaderboard ID beehop.best).
 로그인이 없는 오프라인 게임입니다. 기기 언어를 따라 한국어 또는 영어로 표시됩니다. 첫 화면에서 "게임 시작"(영어: Play)을 누르고, 화면을 탭해 꿀벌을 다음 꽃의 링으로 날려 보내면 됩니다.
 
 ---

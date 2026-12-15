@@ -23,7 +23,7 @@ Thank you for reviewing Bee Hop (붕붕점프). Here is the requested informatio
 
 3. Instructions: No setup, login or sample files are needed. Launch the app and tap "Play" ("게임 시작" on Korean-language devices). Tap anywhere on the screen to send the bee from the current flower to the next flower's dotted ring. Grazing the edge of a ring gives a SWEET! landing, skipping a flower gives bonus points, and the player must fly before the honey ring around the current flower runs out. The button at the top right pauses the game and shows the sound, vibration and reduce-effects switches. "Leaderboard" opens Game Center when the player is signed in to Game Center on the device.
 
-4. External services: Apple Game Center only (one leaderboard, ID orbithop.best). The app uses no third-party SDKs and no analytics, advertising, payment, authentication or AI services. It runs fully offline; scores and settings are stored only on the device.
+4. External services: Apple Game Center only (one leaderboard, ID beehop.best). The app uses no third-party SDKs and no analytics, advertising, payment, authentication or AI services. It runs fully offline; scores and settings are stored only on the device.
 
 5. Regional differences: The app works the same in all regions. The interface is shown in Korean on Korean-language devices and in English on all other devices; gameplay and content are identical. The app is not offered in mainland China.
 
@@ -40,7 +40,7 @@ Thank you,
 
 Bee Hop (붕붕점프) is a free, offline one-tap arcade game for all ages (4+). No account, login, user-generated content, ads or in-app purchases.
 
-How to use: Launch the app and tap "Play" ("게임 시작" on Korean-language devices). Tap anywhere to send the bee from the current flower to the next flower's dotted ring. Grazing the edge gives a SWEET! landing; skipping a flower gives bonus points; fly before the honey ring around the current flower runs out. The top-right button pauses the game and shows sound, vibration and reduce-effects switches. "Leaderboard" opens Game Center (leaderboard ID orbithop.best) when signed in to Game Center.
+How to use: Launch the app and tap "Play" ("게임 시작" on Korean-language devices). Tap anywhere to send the bee from the current flower to the next flower's dotted ring. Grazing the edge gives a SWEET! landing; skipping a flower gives bonus points; fly before the honey ring around the current flower runs out. The top-right button pauses the game and shows sound, vibration and reduce-effects switches. "Leaderboard" opens Game Center (leaderboard ID beehop.best) when signed in to Game Center.
 
 External services: Apple Game Center only. No third-party SDKs, analytics, advertising, payment, authentication or AI services. Scores and settings stay on the device.
 

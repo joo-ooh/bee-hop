@@ -53,7 +53,7 @@ https://appstoreconnect.apple.com > **앱** > **+** > **신규 앱**
 
 ## 5-1. Game Center 리더보드 만들기
 
-게임은 점수를 `orbithop.best`라는 리더보드로 보내요. 이 리더보드를 App Store Connect에서 만들어야 랭킹이 동작합니다.
+게임은 점수를 `beehop.best`라는 리더보드로 보내요. 이 리더보드를 App Store Connect에서 만들어야 랭킹이 동작합니다.
 
 1. 5단계에서 만든 앱을 열고 **Game Center** 메뉴로 갑니다 (서비스 또는 기능 탭 안에 있어요).
 2. 리더보드 **+** > **클래식 리더보드**
@@ -62,7 +62,7 @@ https://appstoreconnect.apple.com > **앱** > **+** > **신규 앱**
 | 항목 | 값 |
 |---|---|
 | 참조 이름 | 최고 점수 |
-| **리더보드 ID** | **`orbithop.best`** (한 글자라도 다르면 점수가 안 올라가요) |
+| **리더보드 ID** | **`beehop.best`** (한 글자라도 다르면 점수가 안 올라가요) |
 | 점수 형식 | 정수 |
 | 점수 제출 방식 | 최고 점수 |
 | 정렬 순서 | 높은 점수 순 |
@@ -88,7 +88,7 @@ https://appstoreconnect.apple.com > **앱** > **+** > **신규 앱**
 - 지원 URL: https://joo-ooh.github.io/bee-hop/support/
 - 앱 개인정보 보호: "데이터를 수집하지 않음"
 - 빌드: 6단계에서 올린 빌드 선택
-- Game Center: 켜고 `orbithop.best` 리더보드 추가 (5-1단계)
+- Game Center: 켜고 `beehop.best` 리더보드 추가 (5-1단계)
 - **심사에 제출**. 보통 1~2일 안에 결과가 나와요.
 
 ## 심사에서 주의할 점
