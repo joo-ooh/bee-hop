@@ -1,4 +1,4 @@
-# 궤도점프 Google Play 출시 가이드
+# 붕붕점프 Google Play 출시 가이드
 
 Android 앱은 **GitHub가 대신 빌드**해요. `main`에 올릴 때마다 GitHub Actions가 앱을 만들어 두기 때문에, Android Studio 없이도 출시할 수 있어요. iOS 가이드는 [RELEASE.md](RELEASE.md)에 있어요.
 

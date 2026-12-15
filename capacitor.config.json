@@ -1,22 +1,22 @@
 {
   "appId": "com.oojoo.orbithop",
-  "appName": "궤도점프",
+  "appName": "붕붕점프",
   "webDir": "www",
-  "backgroundColor": "#170f2e",
+  "backgroundColor": "#dcebf2",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#170f2e",
+    "backgroundColor": "#dcebf2",
     "scrollEnabled": false,
     "allowsLinkPreview": false
   },
   "android": {
-    "backgroundColor": "#170f2e",
+    "backgroundColor": "#dcebf2",
     "allowMixedContent": false
   },
   "plugins": {
     "SystemBars": {
       "hidden": true,
-      "style": "DARK",
+      "style": "LIGHT",
       "insetsHandling": "css",
       "initialViewportFitValueHint": "cover"
     }

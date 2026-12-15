@@ -13,14 +13,14 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
-        <!-- space color behind the web view, so there is no white flash on start -->
-        <item name="android:windowBackground">@color/orbit_space</item>
+        <!-- sky color behind the web view, so there is no white flash on start -->
+        <item name="android:windowBackground">@color/garden_sky</item>
     </style>
 
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
-        <!-- Android 12+ launch screen: the app icon on the space color -->
-        <item name="windowSplashScreenBackground">@color/orbit_space</item>
+        <!-- Android 12+ launch screen: the app icon on the sky color -->
+        <item name="windowSplashScreenBackground">@color/garden_sky</item>
     </style>
 </resources>

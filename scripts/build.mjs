@@ -41,11 +41,11 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#170f2e">
-${pages ? `<meta name="description" content="탭 한 번으로 행성 사이를 점프하는 우주 게임. 가장자리를 스치면 PERFECT!">
+<meta name="theme-color" content="#dcebf2">
+${pages ? `<meta name="description" content="탭 한 번으로 꽃에서 꽃으로 날아가는 꿀벌 게임. 링 가장자리를 스치면 달콤!">
 <meta property="og:type" content="website">
-<meta property="og:title" content="궤도점프">
-<meta property="og:description" content="탭 한 번으로 행성 사이를 점프! 몇 점까지 갈 수 있을까요?">
+<meta property="og:title" content="붕붕점프">
+<meta property="og:description" content="탭 한 번으로 꽃에서 꽃으로 붕붕! 몇 점까지 갈 수 있을까요?">
 <meta property="og:url" content="${SITE}">
 <meta property="og:image" content="${SITE}store/play/feature-graphic-1024x500.png">
 <link rel="icon" type="image/png" href="store/play/play-icon-512.png">

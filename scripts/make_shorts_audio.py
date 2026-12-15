@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # --lang en builds the English clip (rendered with `node scripts/shorts.mjs --lang en`)
 LANG = sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "ko"
 WORK = ROOT / "store/video/work" / LANG
-OUT = ROOT / "store/video" / ("orbit-hop-shorts.mp4" if LANG == "ko" else f"orbit-hop-shorts-{LANG}.mp4")
+OUT = ROOT / "store/video" / ("bee-hop-shorts.mp4" if LANG == "ko" else f"bee-hop-shorts-{LANG}.mp4")
 SR = 44100
 
 

@@ -16,8 +16,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
 const seedArg = args.includes('--seed') ? Number(args[args.indexOf('--seed') + 1]) : 1;
-const STOP_AT = 13; // autoplay misses on purpose from this planet on
-const SKIPS = [3, 4, 5, 6]; // planets where autoplay tries a skip landing (to show the bonus)
+const STOP_AT = 13; // autoplay misses on purpose from this flower on
+const SKIPS = [3, 4, 5, 6]; // flowers where autoplay tries a skip landing (to show the bonus)
 const FPS = 30;
 const lang = args.includes('--lang') ? args[args.indexOf('--lang') + 1] : 'ko';
 const locale = { ko: 'ko-KR', en: 'en-US' }[lang];
@@ -28,14 +28,14 @@ const work = join(root, 'store/video/work', lang);
 // Opening lines are on a fixed timeline; the rest follow events in the run (first skip, zone change).
 const COPY = {
   ko: {
-    open: ['탭 한 번이면<br><em>날아가요</em>', '가장자리를<br>스치면 <em>PERFECT</em>'],
-    skip: '건너뛰면<br><em>보너스 점수</em>', zone: '올라갈수록<br><em>더 빨라져요</em>', over: '당신은<br><em>몇 점까지?</em>',
-    end: ['궤도점프', '탭 한 번으로 우주를 건너요', 'App Store 출시 예정'],
+    open: ['탭 한 번이면<br><em>붕~ 날아가요</em>', '가장자리를<br>스치면 <em>달콤!</em>'],
+    skip: '꽃을 건너뛰면<br><em>보너스 점수</em>', zone: '올라갈수록<br><em>더 빨라져요</em>', over: '당신은<br><em>몇 점까지?</em>',
+    end: ['붕붕점프', '탭 한 번으로 꽃에서 꽃으로', 'App Store 출시 예정'],
   },
   en: {
-    open: ['One tap and<br><em>you fly</em>', 'Graze the edge<br>for <em>PERFECT</em>'],
-    skip: 'Skip a planet,<br><em>score a bonus</em>', zone: 'It only gets<br><em>faster</em>', over: 'How far<br><em>can you go?</em>',
-    end: ['Orbit Hop', 'One tap to cross the cosmos', 'Coming soon to the App Store'],
+    open: ['One tap and<br><em>the bee flies</em>', 'Graze the edge<br>for <em>SWEET!</em>'],
+    skip: 'Skip a flower,<br><em>score a bonus</em>', zone: 'It only gets<br><em>faster</em>', over: 'How far<br><em>can you go?</em>',
+    end: ['Bee Hop', 'One tap, flower to flower', 'Coming soon to the App Store'],
   },
 }[lang];
 const CAPTIONS = [
@@ -60,21 +60,21 @@ const STYLE = `
 /* game over card in the video: score and stats only, so the caption fits above it */
 #over [data-trails], #over [data-trail-hint], #over .btns, #over #reason, #over #unlock { display: none !important; }
 #cap.over { top: 7%; }
-/* captions sit on a dark pill so in-game text behind them never collides with the words */
+/* captions sit on a white pill so in-game text behind them never collides with the words */
 #cap { position: fixed; left: 0; right: 0; margin-inline: auto; top: 24%; width: fit-content; max-width: 92%;
-  padding: 14px 24px 16px; border-radius: 24px; background: rgba(23,15,46,0.62);
+  padding: 14px 24px 16px; border-radius: 24px; background: rgba(255,255,255,0.86); box-shadow: 0 6px 20px rgba(90,58,26,0.18);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   text-align: center; pointer-events: none; z-index: 50;
-  font: 400 ${CAPTION_PX}px/1.15 "Black Han Sans", sans-serif; color: #f6eefc; letter-spacing: 0.01em;
-  text-shadow: 0 3px 0 rgba(23,15,46,0.5); transition: none; }
+  font: 400 ${CAPTION_PX}px/1.15 "Black Han Sans", sans-serif; color: #5a3a1a; letter-spacing: 0.01em;
+  text-shadow: none; transition: none; }
 #cap:empty { display: none; }
-#cap em { font-style: normal; color: #ffb36b; }
+#cap em { font-style: normal; color: #e2781a; }
 #end { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-  background: radial-gradient(ellipse at 50% 40%, #3a1d4f, #170f2e 70%); }
-#end img { width: 150px; height: 150px; border-radius: 34px; box-shadow: 0 18px 50px rgba(255,111,145,0.35); }
-#end h1 { margin: 6px 0 0; font: 400 58px/1 "Black Han Sans", sans-serif; color: #f6eefc; }
-#end p { margin: 0; font: 700 19px "Gothic A1", sans-serif; color: #ffb36b; letter-spacing: 0.06em; }
-#end small { font: 400 15px "Gothic A1", sans-serif; color: #b7a6d6; }
+  background: radial-gradient(ellipse at 50% 40%, #fff6dc, #bfe3f5 75%); }
+#end img { width: 150px; height: 150px; border-radius: 34px; box-shadow: 0 18px 50px rgba(217,118,26,0.3); }
+#end h1 { margin: 6px 0 0; font: 400 58px/1 "Black Han Sans", sans-serif; color: #5a3a1a; }
+#end p { margin: 0; font: 700 19px "Gothic A1", sans-serif; color: #d9761a; letter-spacing: 0.06em; }
+#end small { font: 400 15px "Gothic A1", sans-serif; color: #8a6a4c; }
 `;
 
 async function runOnce(seed, capture) {

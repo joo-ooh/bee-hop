@@ -25,22 +25,22 @@ SIZES = {
     "app-store-6.3": (1206, 2622, OUT / "6.3"),
     "google-play": (1080, 1920, ROOT / "store/play/screenshots" / SUB),
 }
-TOP, BOTTOM = (58, 29, 79), (23, 15, 46)
-INK, APRICOT = (246, 238, 252), (255, 179, 107)
+TOP, BOTTOM = (191, 227, 245), (255, 243, 214)
+INK, APRICOT = (90, 58, 26), (226, 120, 24)
 
 CAPTIONS = {
     "ko": {
-        "1-menu.png": ("탭 한 번으로", "궤도를 건너뛰세요"),
-        "2-play.png": ("가장자리를 스치면", "PERFECT 콤보"),
-        "3-skip.png": ("행성을 건너뛰면", "보너스 점수"),
-        "4-zone.png": ("10개의 우주 구역", "어디까지 갈 수 있을까?"),
-        "5-howto.png": ("규칙은 간단해요", "링이 사라지기 전에 점프"),
+        "1-menu.png": ("탭 한 번으로", "꽃에서 꽃으로 붕붕"),
+        "2-play.png": ("링 가장자리를 스치면", "달콤! 콤보"),
+        "3-skip.png": ("꽃을 건너뛰면", "보너스 점수"),
+        "4-zone.png": ("10개의 꽃 정원", "어디까지 갈 수 있을까?"),
+        "5-howto.png": ("규칙은 간단해요", "링이 사라지기 전에 날기"),
     },
     "en": {
-        "1-menu.png": ("One tap to", "hop between orbits"),
-        "2-play.png": ("Graze the edge for", "PERFECT combos"),
-        "3-skip.png": ("Skip a planet for", "bonus points"),
-        "4-zone.png": ("10 cosmic zones", "How far can you go?"),
+        "1-menu.png": ("One tap to", "hop flower to flower"),
+        "2-play.png": ("Graze the ring for", "SWEET! combos"),
+        "3-skip.png": ("Skip a flower for", "bonus points"),
+        "4-zone.png": ("10 flower gardens", "How far can you go?"),
         "5-howto.png": ("Easy to learn,", "hard to master"),
     },
 }[LANG]
@@ -72,7 +72,7 @@ def frame(raw_path, lines, W, H):
     border = max(3, round(6 * k))
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw - 1, sh - 1], radius=radius, fill=255)
-    d.rounded_rectangle([x - border, y - border, x + sw + border - 1, y + sh + border - 1], radius=radius + border, fill=(90, 62, 120))
+    d.rounded_rectangle([x - border, y - border, x + sw + border - 1, y + sh + border - 1], radius=radius + border, fill=(255, 255, 255))
     img.paste(shot, (x, y), mask)
     return img
 

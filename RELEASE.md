@@ -1,4 +1,4 @@
-# 궤도점프 앱스토어 출시 가이드
+# 붕붕점프 앱스토어 출시 가이드
 
 이 폴더에는 iOS 앱 프로젝트, 아이콘, 런치 화면, 스크린샷, 스토어 문구, 개인정보처리방침이 모두 준비되어 있어요. 아래 순서대로 진행하면 됩니다. 1~2단계는 한 번만 하면 돼요.
 
@@ -95,7 +95,7 @@ https://appstoreconnect.apple.com > **앱** > **+** > **신규 앱**
 
 - **4.2 최소 기능**: 웹 화면을 감싸기만 한 앱은 거절될 수 있어요. 이 앱은 오프라인으로 실행되고, 네이티브 진동, 네이티브 저장소, Game Center 리더보드를 쓰는 완결된 게임이라 해당될 가능성은 낮아요.
 - **2.3.1 숨겨진 기능**: 운영자 모드는 스토어 빌드에서 코드로 꺼져 있어요 (`npm run build`). 제목을 다섯 번 탭해도 열리지 않아요.
-- 게임은 한국어와 영어를 지원해요. 휴대폰 언어가 한국어면 한국어, 그 외에는 영어로 나와요. 홈 화면 앱 이름도 "궤도점프" / "Orbit Hop"으로 바뀌어요. App Store Connect에서는 기본 언어를 한국어로 두고 **영어(미국)를 추가**해 `store/listing.md`의 영어 문구를 넣으세요.
+- 게임은 한국어와 영어를 지원해요. 휴대폰 언어가 한국어면 한국어, 그 외에는 영어로 나와요. 홈 화면 앱 이름도 "붕붕점프" / "Bee Hop"으로 바뀌어요. App Store Connect에서는 기본 언어를 한국어로 두고 **영어(미국)를 추가**해 `store/listing.md`의 영어 문구를 넣으세요.
 
 ## 파일 구성
 
@@ -106,7 +106,7 @@ https://appstoreconnect.apple.com > **앱** > **+** > **신규 앱**
 | `ios/` | Xcode 프로젝트 |
 | `resources/icon.png`, `resources/splash.png` | 아이콘(1024×1024)과 런치 화면 원본 |
 | `resources/fonts/` | 앱에 내장한 폰트와 라이선스 (SIL OFL, 상업적 이용 가능) |
-| `scripts/make_art.py` | 아이콘과 런치 화면을 다시 그리고 Xcode에 복사 |
+| `npm run art` | 아이콘과 런치 화면을 다시 그리고 Xcode, Android에 복사 (`scripts/art/scene.html` → `render_art.mjs` → `make_art.py`) |
 | `scripts/screenshots.mjs`, `scripts/frame_screenshots.py` | 스크린샷 촬영과 문구 프레임 |
 | `store/` | 스토어 문구, 개인정보처리방침, 스크린샷 |
 

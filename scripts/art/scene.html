@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Black Han Sans"; src: url("../../resources/fonts/BlackHanSans-Regular.ttf"); }
+@font-face { font-family: "Gothic A1"; src: url("../../resources/fonts/GothicA1-Bold.ttf"); font-weight: 700; }
+html, body { margin: 0; background: transparent; }
+canvas { display: block; }
+</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// Artwork for Bee Hop (붕붕점프), drawn with the same shapes as the game (src/game.html).
+// scripts/render_art.mjs opens this page once per image: ?view=<name>&w=<px>&h=<px>[&safe=x,y,w,h]
+//   icon      full app icon (sky + flower, ring, pollen and bee)
+//   icon-bg   Android adaptive icon background layer (sky only)
+//   icon-fg   Android adaptive icon foreground layer (transparent background)
+//   splash    launch image, no text so it fits every language
+//   feature   Google Play feature graphic with the Korean title
+//   banner    App Store header / search art; the key scene sits inside the art safe area (safe=)
+const q = new URLSearchParams(location.search);
+const view = q.get('view'), W = +q.get('w'), H = +q.get('h');
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+cv.width = W; cv.height = H;
+const TAU = Math.PI * 2;
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+function tint(hex, k) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgb(${[n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)))})`;
+}
+function sky(x, y, w, h, top = '#a9d8f2', bot = '#fff3d6') {
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, top); g.addColorStop(1, bot);
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+}
+function cloud(cx, cy, s, a = 0.6) {
+  ctx.fillStyle = `rgba(255,255,255,${a})`;
+  for (const [dx, dy, r] of [[0, 0, 1], [0.9, 0.15, 0.8], [-0.9, 0.2, 0.75], [0.4, -0.35, 0.7]]) {
+    ctx.beginPath(); ctx.arc(cx + dx * s, cy + dy * s, r * s, 0, TAU); ctx.fill();
+  }
+}
+function hills(x, y, w, h, u, cols = ['#b9dca3', '#9fcc8f']) {
+  for (const [col, base, amp, f] of [[cols[0], 0.82, 22, 0.010], [cols[1], 0.9, 16, 0.016]]) {
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y + h);
+    for (let px = 0; px <= w + 8; px += 8) ctx.lineTo(x + px, y + h * base + Math.sin(px / u * f + base * 9) * amp * u);
+    ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fill();
+  }
+}
+function stem(x, y, len, u, leaf = 1) {
+  ctx.strokeStyle = '#7fb068'; ctx.lineWidth = 5 * u; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x - 12 * u, y + len * 0.4, x + 14 * u, y + len * 0.7, x + 2 * u, y + len); ctx.stroke();
+  ctx.fillStyle = '#7fb068'; ctx.beginPath(); ctx.ellipse(x + leaf * 16 * u, y + len * 0.5, 16 * u, 7 * u, leaf * -0.5, 0, TAU); ctx.fill();
+}
+function flower(x, y, r, petal, center, count = 8, shape = 0.6, rot = 0.2) {
+  const edge = tint(petal, -0.25);
+  for (let i = 0; i < count; i++) {
+    const a = rot + i / count * TAU;
+    ctx.save(); ctx.translate(x + Math.cos(a) * r * 0.58, y + Math.sin(a) * r * 0.58); ctx.rotate(a);
+    const g = ctx.createLinearGradient(-r * 0.5, 0, r * 0.5, 0);
+    g.addColorStop(0, tint(petal, -0.06)); g.addColorStop(1, tint(petal, 0.25));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.52, r * 0.3 * shape, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = edge; ctx.globalAlpha = 0.35; ctx.lineWidth = Math.max(1, r * 0.035); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+  const cg = ctx.createRadialGradient(x - r * 0.12, y - r * 0.12, r * 0.05, x, y, r * 0.38);
+  cg.addColorStop(0, tint(center, 0.3)); cg.addColorStop(1, center);
+  ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(x, y, r * 0.36, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(90,50,20,0.25)';
+  for (let i = 0; i < 10; i++) { const a = i * 2.4, d = r * 0.22 * Math.sqrt(i / 10); ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, r * 0.035, 0, TAU); ctx.fill(); }
+}
+function ring(x, y, R, u, kind) {
+  ctx.fillStyle = kind === 'next' ? 'rgba(255,214,110,0.3)' : 'rgba(255,255,255,0.3)';
+  ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.fill();
+  if (kind === 'next') {
+    ctx.strokeStyle = 'rgba(255,180,40,0.25)'; ctx.lineWidth = R * 0.34;
+    ctx.beginPath(); ctx.arc(x, y, R * 0.83, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 6.5 * u;
+    ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = '#d9761a'; ctx.lineWidth = 3.2 * u; ctx.setLineDash([9 * u, 7 * u]);
+    ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    return;
+  }
+  ctx.strokeStyle = 'rgba(90,58,26,0.4)'; ctx.lineWidth = 4 * u;
+  if (kind === 'far') ctx.setLineDash([6 * u, 8 * u]);
+  ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 * u;
+  ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+}
+function timerArc(x, y, R, u, left) {
+  ctx.lineCap = 'round';
+  for (const [col, w] of [['rgba(255,255,255,0.95)', 7.5 * u], ['#f0a52c', 4.5 * u]]) {
+    ctx.strokeStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.arc(x, y, R + 9 * u, -Math.PI / 2, -Math.PI / 2 + left * TAU); ctx.stroke();
+  }
+  ctx.lineCap = 'butt';
+}
+function bee(x, y, s, ang) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+  if (Math.cos(ang) < 0) ctx.scale(1, -1);
+  ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.strokeStyle = 'rgba(90,120,150,0.55)'; ctx.lineWidth = Math.max(1, s * 0.05);
+  for (const [dx, dy, rx, ry, rot] of [[-s * 0.15, -s * 0.55, s * 0.42, s * 0.26, -0.5], [s * 0.18, -s * 0.5, s * 0.36, s * 0.22, 0.4]]) {
+    ctx.beginPath(); ctx.ellipse(dx, dy, rx, ry, rot, 0, TAU); ctx.fill(); ctx.stroke();
+  }
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, s * 0.62, s * 0.44, 0, 0, TAU); ctx.clip();
+  ctx.fillStyle = '#ffcf3d'; ctx.fillRect(-s, -s, s * 2, s * 2);
+  ctx.fillStyle = '#3a2a1e';
+  for (const sx of [-0.22, 0.12]) ctx.fillRect(sx * s, -s, s * 0.17, s * 2);
+  ctx.fillRect(-s * 0.7, -s, s * 0.14, s * 2);
+  ctx.restore();
+  ctx.strokeStyle = '#3a2a1e'; ctx.lineWidth = Math.max(1.2, s * 0.07);
+  ctx.beginPath(); ctx.ellipse(0, 0, s * 0.62, s * 0.44, 0, 0, TAU); ctx.stroke();
+  ctx.fillStyle = '#3a2a1e'; ctx.beginPath(); ctx.moveTo(-s * 0.62, -s * 0.07); ctx.lineTo(-s * 0.84, 0); ctx.lineTo(-s * 0.62, s * 0.07); ctx.fill();
+  ctx.beginPath(); ctx.arc(s * 0.38, -s * 0.08, s * 0.08, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(255,130,130,0.6)'; ctx.beginPath(); ctx.arc(s * 0.42, s * 0.14, s * 0.07, 0, TAU); ctx.fill();
+  ctx.strokeStyle = '#3a2a1e'; ctx.lineWidth = Math.max(1, s * 0.06);
+  ctx.beginPath(); ctx.moveTo(s * 0.45, -s * 0.3); ctx.quadraticCurveTo(s * 0.62, -s * 0.62, s * 0.78, -s * 0.58); ctx.stroke();
+  ctx.beginPath(); ctx.arc(s * 0.79, -s * 0.58, s * 0.06, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+// pollen dots along a list of points, growing toward the bee
+function pollen(pts, r, cols = ['#ffc83a', '#f59a2a']) {
+  ctx.lineWidth = Math.max(1, r * 0.18); ctx.strokeStyle = 'rgba(90,58,26,0.22)';
+  pts.forEach(([x, y], i) => {
+    const a = (i + 1) / pts.length;
+    ctx.globalAlpha = 0.3 + 0.7 * a; ctx.fillStyle = cols[i % cols.length];
+    ctx.beginPath(); ctx.arc(x, y, r * (0.3 + 0.7 * a), 0, TAU); ctx.fill(); ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+}
+function sparkles(x, y, n, spread, size) {
+  for (let i = 0; i < n; i++) {
+    const a = rnd() * TAU, d = spread * (0.3 + rnd() * 0.7), r = size * (0.5 + rnd());
+    ctx.fillStyle = ['#ffd24a', '#ffffff', '#f6a5b8', '#ffb347'][i % 4];
+    ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, r, 0, TAU); ctx.fill();
+  }
+}
+function petals(x, y, w, h, n, u) { // falling petals in the air
+  for (let i = 0; i < n; i++) {
+    ctx.save(); ctx.translate(x + rnd() * w, y + rnd() * h); ctx.rotate(rnd() * TAU);
+    ctx.fillStyle = rnd() < 0.5 ? 'rgba(255,194,212,0.8)' : 'rgba(255,255,255,0.85)';
+    const r = (3 + rnd() * 4) * u; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.55, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+}
+
+// The key moment, in units of u around (cx, cy): the bee has left the pink flower's ring
+// and is grazing the next flower's honey ring for a SWEET landing.
+// Returns nothing; the scene spans about 620u x 420u centered on (cx, cy).
+function keyScene(cx, cy, u) {
+  const f1 = { x: cx - 170 * u, y: cy + 70 * u, r: 70 * u }, f2 = { x: cx + 175 * u, y: cy - 70 * u, r: 50 * u };
+  const R1 = f1.r * 2.05, R2 = f2.r * 2.05;
+  stem(f1.x, f1.y + f1.r * 0.4, 260 * u, u * 1.6, -1); stem(f2.x, f2.y + f2.r * 0.4, 220 * u, u * 1.3, 1);
+  ring(f1.x, f1.y, R1, u * 1.6, 'cur'); timerArc(f1.x, f1.y, R1, u * 1.6, 0.62);
+  ring(f2.x, f2.y, R2, u * 1.6, 'next');
+  flower(f1.x, f1.y, f1.r, '#f6a5b8', '#f7cf5a', 8, 0.6, 0.25);
+  flower(f2.x, f2.y, f2.r, '#ffb98a', '#f7d76a', 6, 1, 0.1);
+  // straight path from the launch point on ring 1 to the graze point on ring 2
+  const a0 = -0.55, sx = f1.x + Math.cos(a0) * R1, sy = f1.y + Math.sin(a0) * R1;
+  const ea = Math.PI * 0.92, ex = f2.x + Math.cos(ea) * R2 * 0.9, ey = f2.y + Math.sin(ea) * R2 * 0.9;
+  const pts = [];
+  for (let i = 0; i <= 8; i++) { const a = a0 + 0.9 * (1 - i / 8); pts.push([f1.x + Math.cos(a) * R1, f1.y + Math.sin(a) * R1]); }
+  for (let i = 1; i <= 16; i++) pts.push([sx + (ex - sx) * i / 16, sy + (ey - sy) * i / 16]);
+  pollen(pts, 7 * u);
+  sparkles(ex, ey, 22, 46 * u, 3.2 * u);
+  bee(ex, ey, 44 * u, Math.atan2(ey - sy, ex - sx));
+}
+
+function drawIconBg() {
+  sky(0, 0, W, H, '#9fd6f2', '#fff1c9');
+  cloud(W * 0.76, H * 0.2, W * 0.065); cloud(W * 0.2, H * 0.12, W * 0.04, 0.5);
+}
+function drawIconFg() {
+  const u = W / 1024;
+  stem(W * 0.32, H * 0.74, H * 0.3, u * 2.4, 1);
+  ring(W * 0.32, H * 0.64, 255 * u, u * 4.2, 'next');
+  flower(W * 0.32, H * 0.64, 175 * u, '#f6a5b8', '#f7cf5a', 8, 0.6, 0.25);
+  const pts = []; for (let i = 0; i <= 10; i++) { const t = i / 10; pts.push([W * (0.5 + 0.2 * t), H * (0.42 - 0.12 * t) - 45 * u * Math.sin(t * Math.PI)]); }
+  pollen(pts, 22 * u);
+  sparkles(W * 0.72, H * 0.29, 12, 70 * u, 9 * u);
+  bee(W * 0.72, H * 0.29, 175 * u, -0.5);
+}
+function drawSplash() {
+  const u = W / 1024;
+  sky(0, 0, W, H, '#bfe3f5', '#fbf1dc');
+  cloud(W * 0.22, H * 0.2, 60 * u); cloud(W * 0.8, H * 0.3, 46 * u, 0.5);
+  hills(0, 0, W, H, u);
+  const cx = W / 2, cy = H / 2;
+  stem(cx, cy + 40 * u, 220 * u, u * 1.5, -1);
+  ring(cx, cy, 120 * u, u * 1.4, 'cur');
+  flower(cx, cy, 70 * u, '#f6a5b8', '#f7cf5a', 8, 0.6, 0.25);
+  const a = -0.9; bee(cx + Math.cos(a) * 120 * u, cy + Math.sin(a) * 120 * u, 34 * u, a + Math.PI / 2);
+}
+function drawFeature() {
+  const u = H / 500;
+  const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#cfe9f7'); g.addColorStop(1, '#fff1d4');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  cloud(W * 0.55, H * 0.18, 40 * u); cloud(W * 0.95, H * 0.12, 30 * u, 0.5);
+  hills(0, 0, W, H, u);
+  petals(0, 0, W, H * 0.8, 18, u);
+  keyScene(W * 0.74, H * 0.53, u * 0.62);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  ctx.font = `${120 * u}px "Black Han Sans"`;
+  ctx.lineWidth = 14 * u; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.strokeText('붕붕점프', 64 * u, 225 * u);
+  const tg = ctx.createLinearGradient(0, 120 * u, 0, 225 * u); tg.addColorStop(0, '#6b4220'); tg.addColorStop(1, '#e8902a');
+  ctx.fillStyle = tg; ctx.fillText('붕붕점프', 64 * u, 225 * u);
+  ctx.font = `700 ${32 * u}px "Gothic A1"`;
+  ctx.lineWidth = 8 * u; ctx.strokeText('탭 한 번으로 꽃에서 꽃으로', 68 * u, 292 * u);
+  ctx.fillStyle = '#5a3a1a'; ctx.fillText('탭 한 번으로 꽃에서 꽃으로', 68 * u, 292 * u);
+}
+function drawBanner() {
+  const [sx, sy, sw, sh] = q.get('safe').split(',').map(Number);
+  const u = Math.min(sw / 640, sh / 440);
+  sky(0, 0, W, H, '#a9d8f2', '#fff3d6');
+  for (let i = 0; i < 7; i++) cloud(rnd() * W, H * (0.06 + rnd() * 0.4), (30 + rnd() * 40) * u, 0.55);
+  hills(0, 0, W, H, u * 1.4);
+  petals(0, 0, W, H * 0.85, 60, u);
+  // little flowers outside the safe area, along the hills (may be cropped)
+  const side = [[0.07, 0.62, '#c3adf0', '#f2d26b'], [0.17, 0.4, '#ffffff', '#f7c948'], [0.86, 0.66, '#ffb98a', '#f7d76a'], [0.94, 0.36, '#f6a5b8', '#f7cf5a']];
+  for (const [fx, fy, pc, cc] of side) {
+    const x = W * fx, y = H * fy;
+    if (x > sx - 60 * u && x < sx + sw + 60 * u) continue;
+    stem(x, y + 14 * u, H, u * 1.2, fx < 0.5 ? 1 : -1);
+    ring(x, y, 60 * u, u, 'far');
+    flower(x, y, 30 * u, pc, cc, 8, 0.6, fx * 9);
+  }
+  keyScene(sx + sw / 2, sy + sh / 2, u);
+}
+
+document.fonts.load('20px "Black Han Sans"').then(() => document.fonts.load('700 13px "Gothic A1"')).then(() => {
+  ({ icon: () => { drawIconBg(); drawIconFg(); }, 'icon-bg': drawIconBg, 'icon-fg': drawIconFg, splash: drawSplash, feature: drawFeature, banner: drawBanner })[view]();
+  document.title = 'ready';
+});
+</script></body></html>

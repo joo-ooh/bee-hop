@@ -1,27 +1,28 @@
-<title>궤도점프 Orbit Hop</title>
+<title>붕붕점프 Bee Hop</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;700&display=swap">
 <style>
-/* Layout: one full-bleed canvas (a vertical climb through space), HTML overlays float on top. Single dark world by choice. */
+/* Layout: one full-bleed canvas (a bee climbing a flower garden), HTML overlays float on top.
+   Single bright world by choice: soft pastel daylight, dark brown text, honey accents. */
 :root {
-  --void: #170f2e;
-  --void-2: #2b1747;
-  --ink: #f6eefc;
-  --muted: #b7a6d6;
-  --apricot: #ffb36b;
-  --rose: #ff6f91;
-  --mint: #7af0c8;
-  --panel: rgba(30, 18, 56, 0.78);
-  --line: rgba(246, 238, 252, 0.14);
+  --sky: #dcebf2;
+  --ink: #4a2e14;
+  --muted: #8a6a4c;
+  --honey: #f0a52c;
+  --orange: #f07c3a;
+  --leaf: #4fae7c;
+  --panel: rgba(255, 255, 255, 0.84);
+  --soft: rgba(90, 58, 26, 0.06);
+  --line: rgba(90, 58, 26, 0.16);
   --display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --body: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color-scheme: dark;
+  color-scheme: light;
 }
 html, body { height: 100%; }
 body {
-  background: var(--void);
+  background: var(--sky);
   color: var(--ink);
   font-family: var(--body);
   overflow: hidden;
@@ -49,14 +50,14 @@ canvas { display: block; width: 100%; height: 100%; }
   font-size: clamp(44px, 12vw, 64px);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 4px 24px rgba(255, 111, 145, 0.35);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 0 18px rgba(255, 255, 255, 0.8);
   transform-origin: left center;
 }
 .score.bump { animation: bump 0.35s ease-out; }
 .score.bump-big { animation: bump-big 0.55s ease-out; }
-@keyframes bump { 0% { transform: scale(1.3); color: var(--apricot); } 100% { transform: scale(1); } }
-@keyframes bump-big { 0% { transform: scale(1.6); color: var(--mint); } 40% { transform: scale(0.95); } 100% { transform: scale(1); } }
-.best { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+@keyframes bump { 0% { transform: scale(1.3); color: var(--orange); } 100% { transform: scale(1); } }
+@keyframes bump-big { 0% { transform: scale(1.6); color: var(--leaf); } 40% { transform: scale(0.95); } 100% { transform: scale(1); } }
+.best { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; margin-top: 6px; font-variant-numeric: tabular-nums; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8); }
 .best .sep { opacity: 0.5; margin: 0 6px; }
 @media (prefers-reduced-motion: reduce) { .score.bump, .score.bump-big { animation: none; } }
 body.calm .score.bump, body.calm .score.bump-big { animation: none; }
@@ -66,16 +67,16 @@ body.calm .score.bump, body.calm .score.bump-big { animation: none; }
 .setting {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;
   padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line);
-  background: rgba(246, 238, 252, 0.05); color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+  background: var(--soft); color: var(--ink); font: inherit; text-align: left; cursor: pointer;
 }
 .setting span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .setting b { font-size: 15px; }
 .setting small { font-size: 12px; color: var(--muted); line-height: 1.4; }
-.setting i { flex: none; position: relative; width: 46px; height: 28px; border-radius: 14px; background: rgba(246, 238, 252, 0.18); transition: background 0.2s; }
-.setting i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); transition: transform 0.2s; }
-.setting[aria-checked="true"] i { background: var(--mint); }
+.setting i { flex: none; position: relative; width: 46px; height: 28px; border-radius: 14px; background: rgba(90, 58, 26, 0.18); transition: background 0.2s; }
+.setting i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(90, 58, 26, 0.3); transition: transform 0.2s; }
+.setting[aria-checked="true"] i { background: var(--leaf); }
 .setting[aria-checked="true"] i::after { transform: translateX(18px); }
-.badge { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--void); background: var(--mint); border-radius: 999px; padding: 3px 9px; }
+.badge { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #fff; background: var(--leaf); border-radius: 999px; padding: 3px 9px; }
 .icon-btn {
   pointer-events: auto;
   min-width: 44px; height: 44px; border-radius: 22px; padding: 0 12px;
@@ -83,7 +84,7 @@ body.calm .score.bump, body.calm .score.bump-big { animation: none; }
   background: var(--panel); color: var(--ink);
   font: 700 13px var(--body); cursor: pointer;
 }
-button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); outline-offset: 3px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
 .screen {
   position: fixed; inset: 0;
@@ -94,18 +95,20 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
   padding-block: calc(env(safe-area-inset-top, 0px) + 24px) calc(env(safe-area-inset-bottom, 0px) + 24px);
   overflow-y: auto;
 }
-.screen.dim { background: rgba(23, 15, 46, 0.55); z-index: 10; }
-#menu { background: radial-gradient(ellipse at 50% 45%, rgba(23, 15, 46, 0.82) 0%, rgba(23, 15, 46, 0.55) 60%, rgba(23, 15, 46, 0.25) 100%); }
-.eyebrow { font-size: 12px; letter-spacing: 0.32em; color: var(--apricot); text-transform: uppercase; font-weight: 700; }
+.screen.dim { background: rgba(74, 46, 20, 0.28); z-index: 10; }
+#menu { background: radial-gradient(ellipse at 50% 42%, rgba(255, 252, 240, 0.7) 0%, rgba(255, 252, 240, 0.35) 55%, rgba(255, 252, 240, 0) 100%); }
+.eyebrow { font-size: 12px; letter-spacing: 0.32em; color: var(--orange); text-transform: uppercase; font-weight: 700; }
 .title {
   font-family: var(--display); font-weight: 400;
   font-size: clamp(64px, 20vw, 116px);
-  line-height: 0.9; margin: 0;
-  background: linear-gradient(170deg, var(--ink) 20%, var(--apricot) 60%, var(--rose));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  line-height: 0.95; margin: 0;
+  color: var(--ink);
+  background: linear-gradient(175deg, #6b4220 20%, var(--honey) 75%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
   text-wrap: balance; cursor: default;
 }
-.menu-best { font-size: 14px; color: var(--muted); letter-spacing: 0.04em; }
+.menu-best { font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
 .menu-best b { font-family: var(--display); font-weight: 400; color: var(--ink); font-size: 20px; margin-left: 4px; font-variant-numeric: tabular-nums; }
 
 .card {
@@ -115,38 +118,39 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
   padding: 24px 22px;
   width: min(340px, 100%);
   display: flex; flex-direction: column; align-items: center; gap: 14px;
+  box-shadow: 0 12px 40px rgba(90, 58, 26, 0.14);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .section-label { font-size: 11px; letter-spacing: 0.16em; color: var(--muted); font-weight: 700; }
 .final { font-family: var(--display); font-size: 88px; line-height: 1; font-variant-numeric: tabular-nums; }
-.reason { font-size: 14px; line-height: 1.5; color: var(--ink); background: rgba(255, 111, 145, 0.14); border: 1px solid rgba(255, 111, 145, 0.35); border-radius: 14px; padding: 8px 14px; text-wrap: balance; }
-.note { font-size: 12px; color: var(--mint); }
+.reason { font-size: 14px; line-height: 1.5; color: var(--ink); background: rgba(240, 124, 58, 0.1); border: 1px solid rgba(240, 124, 58, 0.35); border-radius: 14px; padding: 8px 14px; text-wrap: balance; }
+.note { font-size: 12px; color: var(--leaf); font-weight: 700; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
-.stat { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; border-radius: 16px; background: rgba(246, 238, 252, 0.06); }
+.stat { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; border-radius: 16px; background: var(--soft); }
 .stat b { font-family: var(--display); font-weight: 400; font-size: 24px; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 11px; letter-spacing: 0.12em; color: var(--muted); }
-.record { color: var(--apricot); font-weight: 700; letter-spacing: 0.1em; font-size: 14px; }
-.unlock { color: var(--apricot); font-weight: 700; font-size: 13px; }
+.record { color: var(--orange); font-weight: 700; letter-spacing: 0.1em; font-size: 14px; }
+.unlock { color: var(--orange); font-weight: 700; font-size: 13px; }
 .btns { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .cta {
   width: 100%; border: 0; border-radius: 999px; padding: 16px 20px;
-  background: linear-gradient(135deg, var(--apricot), var(--rose));
-  color: #2a0f2e; font: 400 22px var(--display); cursor: pointer;
-  box-shadow: 0 10px 30px rgba(255, 111, 145, 0.35);
+  background: linear-gradient(135deg, #ffd04a, #f59a3a);
+  color: #5a3216; font: 400 22px var(--display); cursor: pointer;
+  box-shadow: 0 8px 24px rgba(240, 150, 50, 0.35);
 }
 .ghost {
   width: 100%; border: 1px solid var(--line); border-radius: 999px; padding: 13px 18px;
-  background: rgba(246, 238, 252, 0.05); color: var(--ink); font: 700 15px var(--body); cursor: pointer;
+  background: rgba(255, 255, 255, 0.7); color: var(--ink); font: 700 15px var(--body); cursor: pointer;
 }
 .cta:active, .ghost:active { transform: scale(0.97); }
-.trails { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.trail-dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
-.trail-dot[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(246, 238, 252, 0.15); }
-.trail-dot:disabled { opacity: 0.25; cursor: default; }
+.trails { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.trail-dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 1px 4px rgba(90, 58, 26, 0.25); cursor: pointer; padding: 0; }
+.trail-dot[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(90, 58, 26, 0.15); }
+.trail-dot:disabled { opacity: 0.3; cursor: default; }
 .hint { font-size: 12px; color: var(--muted); }
 .howto { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; text-align: left; width: 100%; }
 .howto li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.5; }
-.howto li span:first-child { font-family: var(--display); color: var(--apricot); font-size: 18px; line-height: 1.3; }
+.howto li span:first-child { font-family: var(--display); color: var(--honey); font-size: 18px; line-height: 1.3; }
 
 /* operator panel */
 .admin-card { width: min(380px, 100%); align-items: stretch; text-align: left; gap: 12px; }
@@ -154,25 +158,26 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
 .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .row label { font-size: 14px; font-weight: 700; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .row label small { font-weight: 400; font-size: 12px; color: var(--muted); }
-.row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--mint); flex: none; }
-.row input[type="range"] { width: 120px; accent-color: var(--mint); flex: none; }
-.row input[type="number"] { width: 72px; flex: none; background: rgba(246, 238, 252, 0.08); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px; font: 700 15px var(--mono); text-align: center; }
-.row output { font: 700 13px var(--mono); color: var(--mint); min-width: 44px; text-align: right; }
+.row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--leaf); flex: none; }
+.row input[type="range"] { width: 120px; accent-color: var(--leaf); flex: none; }
+.row input[type="number"] { width: 72px; flex: none; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px; font: 700 15px var(--mono); text-align: center; }
+.row output { font: 700 13px var(--mono); color: var(--leaf); min-width: 44px; text-align: right; }
 .admin-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .admin-actions .ghost { font-size: 13px; padding: 11px 10px; }
-.danger { border-color: rgba(255, 111, 145, 0.5); color: var(--rose); }
+.danger { border-color: rgba(240, 124, 58, 0.5); color: var(--orange); }
 
 .debug {
   position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
-  font: 11px/1.5 var(--mono); color: var(--mint); background: rgba(23, 15, 46, 0.75);
-  border: 1px solid rgba(122, 240, 200, 0.3); border-radius: 10px; padding: 8px 10px;
+  font: 11px/1.5 var(--mono); color: #2f6e4c; background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(79, 174, 124, 0.4); border-radius: 10px; padding: 8px 10px;
   white-space: pre; pointer-events: none;
 }
 .toast {
   position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
   transform: translateX(-50%);
-  background: var(--panel); border: 1px solid rgba(255, 179, 107, 0.4);
+  background: var(--panel); border: 1px solid rgba(240, 165, 44, 0.5);
   padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
+  box-shadow: 0 6px 20px rgba(90, 58, 26, 0.15);
   width: max-content; max-width: calc(100% - 32px); text-align: center; pointer-events: none; z-index: 30;
 }
 </style>
@@ -193,8 +198,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
 
 <!-- Main menu -->
 <div class="screen" id="menu">
-  <div class="eyebrow" data-t="tagline">Orbit Hop</div>
-  <h1 class="title" id="title" data-t-html="titleHtml">궤도<br>점프</h1>
+  <div class="eyebrow" data-t="tagline">Bee Hop</div>
+  <h1 class="title" id="title" data-t-html="titleHtml">붕붕<br>점프</h1>
   <div class="menu-best"><span data-t="bestRecord">최고 기록</span> <b id="menuBest">0</b></div>
   <div class="card">
     <div class="btns">
@@ -202,7 +207,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
       <button class="ghost" id="howBtn" data-t="howTo">게임 방법</button>
       <button class="ghost" id="rankMenu" data-t="leaderboard" hidden>랭킹</button>
     </div>
-    <div class="section-label" data-t="trailColor">꼬리 색상</div>
+    <div class="section-label" data-t="trailColor">꽃가루 색상</div>
     <div class="trails" data-trails></div>
     <div class="hint" data-trail-hint></div>
   </div>
@@ -213,11 +218,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
   <div class="card">
     <div class="eyebrow" data-t="howTo">게임 방법</div>
     <ol class="howto">
-      <li><span>1</span><span data-t="how1">화면을 탭하면 도는 방향 그대로 궤도를 벗어나 직선으로 날아가요.</span></li>
-      <li><span>2</span><span data-t="how2">다음 행성의 점선 궤도 안으로 들어가면 착지 성공이에요.</span></li>
-      <li><span>3</span><span data-t="how3">궤도 가장자리를 스치듯 들어가면 PERFECT. 연속으로 성공하면 점수가 커져요.</span></li>
-      <li><span>4</span><span data-t="how4">다음 행성을 건너뛰고 그 너머 행성에 바로 착지하면 보너스 점수를 받아요.</span></li>
-      <li><span>5</span><span data-t="how5">행성 바깥의 링이 다 줄어들기 전에 뛰어야 해요. 다 줄어들면 게임이 끝나요.</span></li>
+      <li><span>1</span><span data-t="how1"></span></li>
+      <li><span>2</span><span data-t="how2"></span></li>
+      <li><span>3</span><span data-t="how3"></span></li>
+      <li><span>4</span><span data-t="how4"></span></li>
+      <li><span>5</span><span data-t="how5"></span></li>
     </ol>
     <button class="cta" id="howClose" data-t="gotIt">알겠어요</button>
   </div>
@@ -253,7 +258,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
     <div class="note" id="cheatNote" hidden>운영자 설정을 켠 판이라 기록은 저장되지 않았어요</div>
     <div class="stats">
       <div class="stat"><b id="bestOut">0</b><span data-t="bestScore">최고 점수</span></div>
-      <div class="stat"><b id="perfOut">0</b><span>PERFECT</span></div>
+      <div class="stat"><b id="perfOut">0</b><span data-t="perfectStat">달콤 착지</span></div>
       <div class="stat"><b id="timeOut">0:00</b><span data-t="time">플레이 시간</span></div>
     </div>
     <div class="unlock" id="unlock" hidden></div>
@@ -273,7 +278,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
     <div class="eyebrow" style="text-align:center">Operator</div>
     <h2>운영자 모드</h2>
     <div class="row">
-      <label for="aGod">무적<small>궤도를 놓치거나 시간이 끝나도 현재 행성으로 돌아와요</small></label>
+      <label for="aGod">무적<small>꽃을 놓치거나 시간이 끝나도 지금 꽃으로 돌아와요</small></label>
       <input type="checkbox" id="aGod">
     </div>
     <div class="row">
@@ -285,15 +290,15 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
       <input type="checkbox" id="aAim">
     </div>
     <div class="row">
-      <label for="aInfo">실시간 정보<small>행성 번호, 궤도 크기, 속도, 타이머, FPS</small></label>
+      <label for="aInfo">실시간 정보<small>꽃 번호, 링 크기, 속도, 타이머, FPS</small></label>
       <input type="checkbox" id="aInfo">
     </div>
     <div class="row">
-      <label for="aAuto">자동 플레이<small>PERFECT를 노려 스스로 점프해요 (난이도 확인, 영상 촬영용)</small></label>
+      <label for="aAuto">자동 플레이<small>달콤 착지를 노려 스스로 점프해요 (난이도 확인, 영상 촬영용)</small></label>
       <input type="checkbox" id="aAuto">
     </div>
     <div class="row">
-      <label for="aStart">시작 행성<small>후반 난이도를 바로 테스트해요 (0 = 처음)</small></label>
+      <label for="aStart">시작 꽃<small>후반 난이도를 바로 테스트해요 (0 = 처음)</small></label>
       <input type="number" id="aStart" min="0" max="200" step="1" inputmode="numeric" value="0">
     </div>
     <div class="row">
@@ -302,7 +307,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
       <output id="aSpeedOut" for="aSpeed">1.00×</output>
     </div>
     <div class="row">
-      <label for="aUnlock">꼬리 전부 해금<small>점수와 상관없이 모든 색상을 쓸 수 있어요</small></label>
+      <label for="aUnlock">꽃가루 전부 해금<small>점수와 상관없이 모든 색상을 쓸 수 있어요</small></label>
       <input type="checkbox" id="aUnlock">
     </div>
     <div class="admin-actions">
@@ -342,48 +347,50 @@ const langOf = code => /^ko\b/i.test(code || '') ? 'ko' : 'en';
 let LANG = langOf((navigator.languages && navigator.languages[0]) || navigator.language);
 const TEXT = {
   ko: {
-    tagline: 'Orbit Hop', titleHtml: '궤도<br>점프', bestRecord: '최고 기록', bestHud: '최고 {n}',
-    play: '게임 시작', howTo: '게임 방법', leaderboard: '랭킹', viewLeaderboard: '랭킹 보기', trailColor: '꼬리 색상',
-    how1: '화면을 탭하면 도는 방향 그대로 궤도를 벗어나 직선으로 날아가요.',
-    how2: '다음 행성의 점선 궤도 안으로 들어가면 착지 성공이에요.',
-    how3: '궤도 가장자리를 스치듯 들어가면 PERFECT. 연속으로 성공하면 점수가 커져요.',
-    how4: '다음 행성을 건너뛰고 그 너머 행성에 바로 착지하면 보너스 점수를 받아요.',
-    how5: '행성 바깥의 링이 다 줄어들기 전에 뛰어야 해요. 다 줄어들면 게임이 끝나요.',
+    tagline: 'Bee Hop', titleHtml: '붕붕<br>점프', bestRecord: '최고 기록', bestHud: '최고 {n}',
+    play: '게임 시작', howTo: '게임 방법', leaderboard: '랭킹', viewLeaderboard: '랭킹 보기', trailColor: '꽃가루 색상',
+    how1: '화면을 탭하면 꿀벌이 돌던 방향 그대로 곧게 날아가요.',
+    how2: '다음 꽃의 점선 링 안으로 들어가면 착지 성공이에요.',
+    how3: '링 가장자리를 스치듯 들어가면 달콤! 연속으로 성공하면 점수가 커져요.',
+    how4: '다음 꽃을 건너뛰고 그 너머 꽃에 바로 내려앉으면 보너스 점수를 받아요.',
+    how5: '꽃 바깥의 꿀색 링이 다 줄어들기 전에 날아야 해요. 다 줄어들면 게임이 끝나요.',
     gotIt: '알겠어요', pause: '일시정지', paused: '일시정지', settings: '설정',
     sound: '소리', soundNote: '효과음과 배경 음악', vibration: '진동', vibrationNote: '착지할 때 손끝으로 느끼는 진동',
     calm: '효과 줄이기', calmNote: '화면 흔들림, 번쩍임, 슬로모션을 꺼요', calmNoteOs: '기기 설정에서 "동작 줄이기"가 켜져 있어서 항상 켜져 있어요',
     resume: '계속하기', toMenu: '메뉴로', close: '닫기',
-    thisRun: '이번 기록', newBest: '새 최고 기록!', bestScore: '최고 점수', time: '플레이 시간', retry: '다시 도전',
-    trails: ['살구', '민트', '라벤더', '태양', '오로라'],
-    trailUnlocked: '새 꼬리 해금: {name}', trailLocked: '{name} (최고 {n}점에 해금)',
-    trailNext: "다음 꼬리 '{name}'까지 {n}점", trailAll: '모든 꼬리를 모았어요',
+    thisRun: '이번 기록', newBest: '새 최고 기록!', bestScore: '최고 점수', perfectStat: '달콤 착지', time: '플레이 시간', retry: '다시 도전',
+    perfect: '달콤!',
+    trails: ['꿀', '꽃분홍', '하늘', '라벤더', '민트', '노을', '무지개'],
+    trailUnlocked: '새 꽃가루 해금: {name}', trailLocked: '{name} (최고 {n}점에 해금)',
+    trailNext: "다음 꽃가루 '{name}'까지 {n}점", trailAll: '모든 꽃가루를 모았어요',
     gcSignIn: '설정 앱에서 Game Center에 로그인하면 랭킹을 볼 수 있어요', gcFail: '랭킹을 열지 못했어요. 잠시 후 다시 시도해 주세요',
     skip1: '더블 점프!', skip2: '트리플 점프!', skipN: '{n}칸 점프!',
-    zone: '구역 {n}',
-    zones: ['궤도 입문', '청록 성운', '노을 성단', '심해 은하', '황금 고리', '오로라 띠', '얼음 행성대', '숲빛 성운', '자수정 협곡', '은하 중심'],
-    dieTime: '시간이 다 됐어요. 링이 사라지기 전에 뛰어야 해요', dieMiss: '궤도를 놓쳤어요. 다음 행성의 점선 안으로 들어가야 해요',
+    zone: '정원 {n}',
+    zones: ['봄 정원', '해바라기밭', '라벤더 언덕', '튤립 들판', '비 오는 연못', '장미 울타리', '노을 초원', '단풍 숲', '달빛 정원', '꽃구름 하늘'],
+    dieTime: '시간이 다 됐어요. 꿀색 링이 사라지기 전에 날아야 해요', dieMiss: '꽃을 놓쳤어요. 다음 꽃의 점선 링 안으로 들어가야 해요',
   },
   en: {
-    tagline: 'One-tap space jump', titleHtml: 'Orbit<br>Hop', bestRecord: 'Best', bestHud: 'Best {n}',
-    play: 'Play', howTo: 'How to play', leaderboard: 'Leaderboard', viewLeaderboard: 'Leaderboard', trailColor: 'Trail color',
-    how1: 'Tap anywhere to break orbit and fly straight in the direction you are moving.',
-    how2: "Land inside the next planet's dotted orbit.",
-    how3: 'Graze the edge of the orbit for a PERFECT. Chain them for bigger scores.',
-    how4: 'Skip the next planet and land on the one beyond it for bonus points.',
-    how5: 'Jump before the ring around your planet runs out, or the game ends.',
+    tagline: 'One-tap flower hop', titleHtml: 'Bee<br>Hop', bestRecord: 'Best', bestHud: 'Best {n}',
+    play: 'Play', howTo: 'How to play', leaderboard: 'Leaderboard', viewLeaderboard: 'Leaderboard', trailColor: 'Pollen color',
+    how1: 'Tap anywhere and the bee flies straight off in the direction it is circling.',
+    how2: "Land inside the next flower's dotted ring.",
+    how3: 'Graze the edge of the ring for a SWEET! landing. Chain them for bigger scores.',
+    how4: 'Skip the next flower and land on the one beyond it for bonus points.',
+    how5: 'Fly before the honey ring around your flower runs out, or the game ends.',
     gotIt: 'Got it', pause: 'Pause', paused: 'Paused', settings: 'Settings',
     sound: 'Sound', soundNote: 'Sound effects and music', vibration: 'Vibration', vibrationNote: 'A light buzz when you land',
     calm: 'Reduce effects', calmNote: 'Turns off screen shake, flashes and slow motion', calmNoteOs: 'Always on because Reduce Motion is on in your device settings',
     resume: 'Resume', toMenu: 'Menu', close: 'Close',
-    thisRun: 'This run', newBest: 'New best!', bestScore: 'Best', time: 'Time', retry: 'Try again',
-    trails: ['Apricot', 'Mint', 'Lavender', 'Sun', 'Aurora'],
-    trailUnlocked: 'New trail unlocked: {name}', trailLocked: '{name} (unlocks at a best of {n})',
-    trailNext: "{n} more points to unlock '{name}'", trailAll: 'You have unlocked every trail',
+    thisRun: 'This run', newBest: 'New best!', bestScore: 'Best', perfectStat: 'Sweet', time: 'Time', retry: 'Try again',
+    perfect: 'SWEET!',
+    trails: ['Honey', 'Blossom', 'Sky', 'Lavender', 'Mint', 'Sunset', 'Rainbow'],
+    trailUnlocked: 'New pollen unlocked: {name}', trailLocked: '{name} (unlocks at a best of {n})',
+    trailNext: "{n} more points to unlock '{name}'", trailAll: 'You have unlocked every pollen color',
     gcSignIn: 'Sign in to Game Center in the Settings app to see the leaderboard', gcFail: "Couldn't open the leaderboard. Please try again in a moment",
     skip1: 'DOUBLE JUMP!', skip2: 'TRIPLE JUMP!', skipN: '{n}× JUMP!',
-    zone: 'ZONE {n}',
-    zones: ['First Orbit', 'Teal Nebula', 'Dusk Cluster', 'Deep Sea Galaxy', 'Golden Ring', 'Aurora Belt', 'Ice Planet Belt', 'Forest Nebula', 'Amethyst Canyon', 'Galactic Core'],
-    dieTime: "Time's up. Jump before the ring runs out", dieMiss: "Missed the orbit. Land inside the next planet's dotted line",
+    zone: 'GARDEN {n}',
+    zones: ['Spring Garden', 'Sunflower Field', 'Lavender Hill', 'Tulip Meadow', 'Rainy Pond', 'Rose Hedge', 'Sunset Meadow', 'Maple Woods', 'Moonlit Garden', 'Blossom Sky'],
+    dieTime: "Time's up. Fly before the honey ring runs out", dieMiss: "Missed the flower. Land inside the next flower's dotted ring",
   },
 };
 // T('trailNext', { name, n }) fills {name} and {n}
@@ -409,15 +416,17 @@ function game() {
     }
   };
 
-  // Trail skins, unlocked by best score
-  const TRAILS = [
-    { name: TEXT[LANG].trails[0], need: 0, c: ['#ffb36b', '#ff6f91'] },
-    { name: TEXT[LANG].trails[1], need: 10, c: ['#7af0c8', '#3fb6ff'] },
-    { name: TEXT[LANG].trails[2], need: 25, c: ['#c7a0ff', '#ff8be0'] },
-    { name: TEXT[LANG].trails[3], need: 50, c: ['#fff27a', '#ff7a3d'] },
-    { name: TEXT[LANG].trails[4], need: 100, c: ['#7affd4', '#b47aff'] },
+  // Pollen colors for the trail, unlocked by best score; a color list of any length, used in turn along the trail
+  const TRAIL_COLORS = [
+    [0, ['#ffc83a', '#f59a2a']],
+    [10, ['#ff9ab5', '#f2668c']],
+    [20, ['#7cc8f5', '#3f97dd']],
+    [35, ['#c3a2f5', '#9576dc']],
+    [50, ['#7fdcb4', '#36b386']],
+    [75, ['#ffb36b', '#f4785a', '#d8689f']],
+    [100, ['#ff7b7b', '#ffb05a', '#ffd84a', '#72d49a', '#6cb8f0', '#b493ee']],
   ];
-  const PLANET_HUES = [['#ff9f7a', '#c2456b'], ['#8fd3ff', '#3b5bd6'], ['#b6f28a', '#2f9e78'], ['#ffd36e', '#e0723a'], ['#e3a6ff', '#7646c9'], ['#ff8fb6', '#b23a7a']];
+  const TRAILS = TRAIL_COLORS.map(([need, c], i) => ({ name: TEXT[LANG].trails[i], need, c }));
 
   // Operator settings
   // set only by the capture scripts (no UI): autoplayStopAt = from that planet on, autoplay misses on purpose;
@@ -436,27 +445,39 @@ function game() {
   let state = 'menu'; // menu | play | paused | over
   let planets, player, cam, particles, floaters, trail, score, combo, perfects, shake, flash, passed, cheated;
   let runTime = 0, rings = [], slowmo = 0, banner = null, lastTick = 0;
-  let stars = [];
+  let motes = [], clouds = [];
   // "효과 줄이기": on when the device asks for reduced motion or the player turns it on in settings
   const osReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   let calm = store.get('oh_calm', false);
   const calmFx = () => osReduced || calm;
 
-  // Every 10 planets the sky moves into a new zone: new colors, a short name banner and a new key for the music.
-  // Colors stay easy on the eyes on a screen you stare at: saturation 50% or less (reds and oranges 35% or less)
-  // and lightness 20% or less. After zone 10 the cycle starts again.
+  // Every 10 flowers the garden moves into a new zone: new sky, new flowers, a short name banner and a new key for the music.
+  // Bright daylight throughout, but easy on the eyes: skies stay pale (lightness 78% or more, saturation 70% or less)
+  // so the dark text and the landing rings always stand out. After zone 10 the cycle starts again.
+  // flowers: [petal, center, petal count, petal shape (1 = round, 0.6 = long and thin)]
+  // motes: what floats through the air (petal, pollen, rain, leaf, firefly)
   const ZONES = [
-    { name: TEXT[LANG].zones[0], top: [265, 50, 11], bot: [290, 46, 20], key: 0 },
-    { name: TEXT[LANG].zones[1], top: [200, 50, 10], bot: [178, 42, 17], key: 2 },
-    { name: TEXT[LANG].zones[2], top: [330, 28, 10], bot: [15, 30, 16], key: -3 },
-    { name: TEXT[LANG].zones[3], top: [228, 50, 9], bot: [250, 45, 18], key: 5 },
-    { name: TEXT[LANG].zones[4], top: [35, 35, 9], bot: [320, 25, 16], key: -2 },
-    { name: TEXT[LANG].zones[5], top: [160, 45, 9], bot: [275, 42, 18], key: 3 },
-    { name: TEXT[LANG].zones[6], top: [205, 32, 12], bot: [222, 28, 20], key: 1 },
-    { name: TEXT[LANG].zones[7], top: [140, 32, 8], bot: [172, 30, 15], key: -4 },
-    { name: TEXT[LANG].zones[8], top: [285, 40, 10], bot: [312, 32, 17], key: 4 },
-    { name: TEXT[LANG].zones[9], top: [240, 30, 7], bot: [258, 34, 14], key: -1 },
-  ];
+    { top: [200, 62, 85], bot: [42, 78, 93], hill: ['#b9dca3', '#9fcc8f'], motes: 'petal', key: 0,
+      flowers: [['#f6a5b8', '#f7cf5a', 8, 0.6], ['#ffb98a', '#f7d76a', 6, 1], ['#c3adf0', '#f2d26b', 8, 0.6], ['#ffffff', '#f7c948', 10, 0.5]] },
+    { top: [43, 70, 84], bot: [46, 90, 94], hill: ['#c9d98f', '#a9c57a'], motes: 'pollen', key: 2,
+      flowers: [['#f5c330', '#7a4a24', 16, 0.45], ['#f7d154', '#8a5a2c', 14, 0.45], ['#ffad5c', '#7a4a24', 12, 0.5]] },
+    { top: [258, 45, 87], bot: [320, 38, 94], hill: ['#b7b0d8', '#a39bcd'], motes: 'petal', key: -3,
+      flowers: [['#b39ae0', '#f2d26b', 8, 0.6], ['#d6b8f0', '#f5dc84', 6, 1], ['#9d86d6', '#ffe08a', 10, 0.5]] },
+    { top: [190, 55, 86], bot: [95, 45, 92], hill: ['#b5d99a', '#97c884'], motes: 'pollen', key: 5,
+      flowers: [['#f28b82', '#ffd86b', 6, 1], ['#ffbe5c', '#f07c3a', 6, 1], ['#f7a3c4', '#ffd86b', 6, 1], ['#fff3b0', '#f0a52c', 6, 1]] },
+    { top: [205, 28, 80], bot: [188, 28, 91], hill: ['#9fbfb2', '#86ad9f'], motes: 'rain', key: -2,
+      flowers: [['#f4d5e0', '#f3d77c', 10, 0.55], ['#ffffff', '#f3d77c', 12, 0.5], ['#e6b8d2', '#f7e08a', 8, 0.6]] },
+    { top: [345, 45, 90], bot: [28, 60, 94], hill: ['#a9cf9a', '#8fbf86'], motes: 'petal', key: 3,
+      flowers: [['#ee8099', '#ffd56b', 12, 0.75], ['#ffb3c1', '#ffe08a', 12, 0.75], ['#f6c9a8', '#f0a52c', 12, 0.75]] },
+    { top: [24, 65, 84], bot: [330, 42, 91], hill: ['#d7b48f', '#c49d7a'], motes: 'pollen', key: 1,
+      flowers: [['#ff9e6b', '#ffe08a', 8, 0.6], ['#f7c06b', '#d9783a', 12, 0.5], ['#f59ab0', '#ffd86b', 6, 1]] },
+    { top: [36, 55, 85], bot: [18, 45, 92], hill: ['#d9a36b', '#c4875a'], motes: 'leaf', key: -4,
+      flowers: [['#f2a65a', '#8a4a24', 10, 0.55], ['#e9c46a', '#a0522d', 8, 0.6], ['#f08c6b', '#ffd86b', 6, 1]] },
+    { top: [232, 38, 79], bot: [268, 32, 89], hill: ['#a5a6cf', '#9192c2'], motes: 'firefly', key: 4,
+      flowers: [['#e6ecff', '#f5dc84', 8, 0.6], ['#c7c2f5', '#fff0a8', 10, 0.5], ['#f5d0ec', '#f5dc84', 6, 1]] },
+    { top: [210, 60, 88], bot: [330, 48, 95], hill: ['#c6e0b4', '#add39d'], motes: 'petal', key: -1,
+      flowers: [['#ffc2d4', '#ffe08a', 6, 1], ['#bfe0ff', '#ffd86b', 8, 0.6], ['#ffe4a8', '#f0a52c', 10, 0.55], ['#d9c6ff', '#ffe08a', 6, 1]] },
+  ].map((z, i) => Object.assign(z, { name: TEXT[LANG].zones[i] }));
   const zoneOf = n => Math.floor(n / 10);
   const zoneInfo = z => ZONES[z % ZONES.length];
   // current sky colors, eased toward the zone's colors every frame
@@ -468,8 +489,11 @@ function game() {
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * DPR; cv.height = H * DPR;
     U = Math.min(W, H * 0.62) / 400;
-    stars = [];
-    for (let i = 0; i < 140; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, z: 0.15 + Math.random() * 0.85, t: Math.random() * 6 });
+    // things floating in the air (petals, pollen, rain...) and soft clouds, both with parallax
+    motes = [];
+    for (let i = 0; i < 46; i++) motes.push({ x: Math.random() * W, y: Math.random() * H, z: 0.3 + Math.random() * 0.7, t: Math.random() * 6 });
+    clouds = [];
+    for (let i = 0; i < 5; i++) clouds.push({ x: Math.random(), y: i / 5 + Math.random() * 0.12, s: 0.07 + Math.random() * 0.05, z: 0.08 + Math.random() * 0.08 });
   }
 
   // ---------- Audio ----------
@@ -506,7 +530,8 @@ function game() {
   const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
   const hz = semis => 440 * Math.pow(2, semis / 12);
   const sfx = {
-    launch() { tone(320, 0.12, 'triangle', 0.1, 260); },
+    // a short wing buzz plus a little rising chirp
+    launch() { tone(150, 0.13, 'sawtooth', 0.035, 40); tone(157, 0.13, 'sawtooth', 0.03, 40); tone(520, 0.1, 'triangle', 0.08, 360); },
     land(c) { tone(hz(SCALE[Math.min(c, SCALE.length - 1)]), 0.22, 'sine', 0.2); },
     perfect(c) { const f = 523 * Math.pow(2, SCALE[Math.min(c, SCALE.length - 1)] / 12); tone(f, 0.25, 'sine', 0.18, 0, true); tone(f * 1.5, 0.3, 'sine', 0.14, 0, true, 0.07); },
     // skipping planets: a quick rising run, one step per planet passed
@@ -603,8 +628,8 @@ function game() {
       n, x, y: prev ? prev.y - Math.max(d.gap, prev.orbitR + d.orbitR + 70 * U) : 0,
       R: d.bodyR, orbitR: d.orbitR, speed: d.speed, life: d.life,
       vx: d.drift, minX, maxX,
-      hue: PLANET_HUES[n % PLANET_HUES.length],
-      spin: Math.random() * Math.PI * 2, ring: Math.random() < 0.35,
+      look: zoneInfo(zoneOf(n)).flowers[n % zoneInfo(zoneOf(n)).flowers.length],
+      spin: Math.random() * Math.PI * 2, sway: Math.random() * 6, leaf: Math.random() < 0.5 ? 1 : -1,
       pop: 0,
     };
   }
@@ -615,7 +640,7 @@ function game() {
     planets.push(p0);
     for (let i = 1; i < 4; i++) planets.push(makePlanet(startN + i, planets[i - 1]));
     player = { x: 0, y: 0, vx: 0, vy: 0, mode: 'orbit', planet: p0, ang: Math.PI * 0.75, launchAng: Math.PI * 0.75, r: p0.orbitR, dir: 1, timer: 0, flyT: 0 };
-    cam = { y: p0.y - H * 0.66, shakeX: 0, shakeY: 0 };
+    cam = { y: p0.y - H * 0.66, shakeX: 0, shakeY: 0, y0: p0.y - H * 0.66 };
     particles = []; floaters = []; trail = []; rings = [];
     score = 0; combo = 0; perfects = 0; shake = 0; flash = 0; passed = startN;
     runTime = 0; slowmo = 0; banner = null;
@@ -681,14 +706,14 @@ function game() {
     const tc = TRAILS[trailIdx].c;
     if (skipped) {
       sfx.skip(skipped); haptic('heavy'); shake = 9; flash = 0.45; slowmo = 0.18;
-      floatText(p.x, p.y - p.orbitR - 44 * U, skipped === 1 ? T('skip1') : skipped === 2 ? T('skip2') : T('skipN', { n: skipped + 1 }), '#7af0c8', true, 0.5);
-      floatText(p.x, p.y - p.orbitR - 16 * U, `+${gain}`, '#f6eefc', false, 0.5);
-      shockwave(p, '#7af0c8', 3.2); shockwave(p, tc[0], 2.4, 0.15);
-      burst(player.x, player.y, ['#fff', '#7af0c8', ...tc], 40, 260);
+      floatText(p.x, p.y - p.orbitR - 44 * U, skipped === 1 ? T('skip1') : skipped === 2 ? T('skip2') : T('skipN', { n: skipped + 1 }), '#2f9e6e', true, 0.5);
+      floatText(p.x, p.y - p.orbitR - 16 * U, `+${gain}`, '#6b4220', false, 0.5);
+      shockwave(p, '#36b386', 3.2); shockwave(p, tc[0], 2.4, 0.15);
+      burst(player.x, player.y, ['#fff', '#7fdcb4', ...tc], 40, 260);
     } else {
-      floatText(p.x, p.y - p.orbitR - 18 * U, perfect ? (combo > 1 ? `PERFECT ×${combo}` : 'PERFECT') : `+${gain}`, perfect ? '#ffb36b' : '#f6eefc', perfect);
-      burst(player.x, player.y, perfect ? ['#fff', ...tc] : p.hue, perfect ? 28 : 14, perfect ? 220 : 130);
-      shockwave(p, perfect ? '#ffb36b' : '#f6eefc', perfect ? 2.2 : 1.5);
+      floatText(p.x, p.y - p.orbitR - 18 * U, perfect ? (combo > 1 ? `${T('perfect')} ×${combo}` : T('perfect')) : `+${gain}`, perfect ? '#f07c1e' : '#6b4220', perfect);
+      burst(player.x, player.y, perfect ? ['#fff', ...tc] : ['#fff', p.look[0], p.look[1]], perfect ? 28 : 14, perfect ? 220 : 130);
+      shockwave(p, perfect ? '#f0a52c' : '#ffffff', perfect ? 2.2 : 1.5);
     }
     // entering a new zone: banner, chime and a new key for the music
     if (zoneOf(p.n) > zoneOf(prevN)) {
@@ -708,7 +733,7 @@ function game() {
     player.mode = 'orbit'; player.ang = player.launchAng; player.r = p.orbitR; player.timer = 0;
     placeOnOrbit(); trail = [];
     combo = 0; shake = 6;
-    floatText(p.x, p.y - p.orbitR - 18 * U, msg, '#7af0c8', true);
+    floatText(p.x, p.y - p.orbitR - 18 * U, msg, '#2f9e6e', true);
   }
 
   function die(reason) {
@@ -719,7 +744,7 @@ function game() {
     sfx.die(); haptic('error');
     shake = 14; slowmo = 0.45;
     musicLevel(0.35);
-    burst(player.x, player.y, ['#fff', '#ff6f91', '#ffb36b'], 40, 260);
+    burst(player.x, player.y, ['#fff', '#ffc83a', '#3a2a1e', '#f2668c'], 40, 260);
     const prevBest = best;
     const isRecord = !cheated && score > best;
     if (isRecord) { best = score; store.set('oh_best', best); }
@@ -806,7 +831,7 @@ function game() {
       TRAILS.forEach((t, i) => {
         const b = document.createElement('button');
         b.className = 'trail-dot';
-        b.style.background = `linear-gradient(135deg, ${t.c[0]}, ${t.c[1]})`;
+        b.style.background = `linear-gradient(135deg, ${t.c.join(', ')})`;
         b.disabled = !trailUnlocked(t);
         b.setAttribute('aria-pressed', String(i === trailIdx));
         b.setAttribute('aria-label', trailUnlocked(t) ? t.name : T('trailLocked', { name: t.name, n: t.need }));
@@ -926,7 +951,7 @@ function game() {
     if (!planets) return;
     for (const p of planets) {
       if (p.vx) { p.x += p.vx * dt; if (p.x < p.minX) { p.x = p.minX; p.vx *= -1; } if (p.x > p.maxX) { p.x = p.maxX; p.vx *= -1; } }
-      p.spin += dt * 0.4; p.pop = Math.max(0, p.pop - dt * 3);
+      p.spin += dt * 0.15; p.pop = Math.max(0, p.pop - dt * 3);
     }
     if (state === 'play' || state === 'menu') {
       if (player.mode === 'orbit') {
@@ -986,10 +1011,10 @@ function game() {
     const p = player.planet;
     const lap = (Math.PI * 2 * p.orbitR) / p.speed;
     $('debug').textContent =
-      `행성     #${p.n}\n` +
-      `궤도     ${(p.orbitR / U).toFixed(1)}\n` +
+      `꽃       #${p.n}\n` +
+      `링       ${(p.orbitR / U).toFixed(1)}\n` +
       `속도     ${(p.speed / U).toFixed(0)}  (한 바퀴 ${lap.toFixed(2)}s)\n` +
-      `타이머   ${p.life > 50 ? '없음 (시작 행성)' : `${Math.max(0, p.life - player.timer).toFixed(2)} / ${p.life.toFixed(2)}s`}\n` +
+      `타이머   ${p.life > 50 ? '없음 (시작 꽃)' : `${Math.max(0, p.life - player.timer).toFixed(2)} / ${p.life.toFixed(2)}s`}\n` +
       `좌우이동 ${p.vx ? (Math.abs(p.vx) / U).toFixed(0) : '없음'}\n` +
       `콤보     ${combo}   배속 ${admin.timeScale}×\n` +
       `구역     ${zoneOf(passed || 0) + 1} (${zoneInfo(zoneOf(passed || 0)).name})\n` +
@@ -997,30 +1022,149 @@ function game() {
       `GameCtr  ${{ none: '없음 (웹)', 'signing-in': '로그인 중', on: '로그인됨', off: '로그인 안 됨' }[gcState]}`;
   }
 
+  // ---------- Drawing helpers (garden theme) ----------
+  const TAU = Math.PI * 2;
+  const hsl = ([h, s, l], a = 1) => `hsla(${h}, ${s}%, ${l}%, ${a})`;
+  // mix a #rrggbb color toward white (k > 0) or black (k < 0)
+  function tint(hex, k) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgb(${[n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)))})`;
+  }
+  function drawStem(p) {
+    const x = p.x, y = p.y + p.R * 0.4, len = p.orbitR * 1.9, lean = Math.sin(p.sway) * 6 * U;
+    ctx.strokeStyle = '#7fb068'; ctx.lineWidth = Math.max(2, p.R * 0.14); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x - 10 * U + lean, y + len * 0.4, x + 12 * U + lean, y + len * 0.7, x + lean * 2, y + len); ctx.stroke();
+    ctx.fillStyle = '#7fb068';
+    ctx.beginPath(); ctx.ellipse(x + p.leaf * p.R * 0.55 + lean, y + len * 0.5, p.R * 0.5, p.R * 0.22, p.leaf * -0.5, 0, TAU); ctx.fill();
+  }
+  function drawFlower(x, y, r, look, rot) {
+    const [petal, center, count, shape] = look;
+    const edge = tint(petal, -0.25);
+    for (let i = 0; i < count; i++) {
+      const a = rot + i / count * TAU;
+      ctx.save(); ctx.translate(x + Math.cos(a) * r * 0.58, y + Math.sin(a) * r * 0.58); ctx.rotate(a);
+      const g = ctx.createLinearGradient(-r * 0.5, 0, r * 0.5, 0);
+      g.addColorStop(0, tint(petal, -0.06)); g.addColorStop(1, tint(petal, 0.25));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.52, r * 0.3 * shape, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = edge; ctx.globalAlpha = 0.35; ctx.lineWidth = Math.max(1, r * 0.035); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+    const cg = ctx.createRadialGradient(x - r * 0.12, y - r * 0.12, r * 0.05, x, y, r * 0.38);
+    cg.addColorStop(0, tint(center, 0.3)); cg.addColorStop(1, center);
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(x, y, r * 0.36, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(90,50,20,0.25)';
+    for (let i = 0; i < 10; i++) { const a = i * 2.4, d = r * 0.22 * Math.sqrt(i / 10); ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, r * 0.035, 0, TAU); ctx.fill(); }
+  }
+  // Landing rings have to read on a bright, busy garden: every ring is a pale disc with a dark-edged outline,
+  // and the next flower's ring is a thick honey dashed line on a white halo.
+  function drawRing(p, kind, t, R) {
+    ctx.fillStyle = kind === 'next' ? 'rgba(255,214,110,0.3)' : kind === 'cur' ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.2)';
+    ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, TAU); ctx.fill();
+    if (kind === 'next') {
+      // perfect band: the outer third of the ring
+      ctx.strokeStyle = 'rgba(255,180,40,0.25)'; ctx.lineWidth = R * 0.34;
+      ctx.beginPath(); ctx.arc(p.x, p.y, R * 0.83, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 6.5 * U;
+      ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = '#d9761a'; ctx.lineWidth = 3.2 * U;
+      ctx.setLineDash([9 * U, 7 * U]); ctx.lineDashOffset = -t * 22;
+      ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      return;
+    }
+    ctx.strokeStyle = 'rgba(90,58,26,0.4)'; ctx.lineWidth = 4 * U;
+    if (kind === 'far') { ctx.setLineDash([6 * U, 8 * U]); ctx.lineDashOffset = -t * 14; }
+    ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2 * U;
+    ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  }
+  // the bee faces its direction of travel and never flies upside down
+  function drawBee(x, y, s, ang, t) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+    if (Math.cos(ang) < 0) ctx.scale(1, -1);
+    const flap = calmFx() ? 0.8 : 0.45 + 0.55 * Math.abs(Math.sin(t * 38));
+    ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.strokeStyle = 'rgba(90,120,150,0.55)'; ctx.lineWidth = Math.max(1, s * 0.05);
+    for (const [dx, dy, rx, ry, rot] of [[-s * 0.15, -s * 0.55, s * 0.42, s * 0.26, -0.5], [s * 0.18, -s * 0.5, s * 0.36, s * 0.22, 0.4]]) {
+      ctx.beginPath(); ctx.ellipse(dx, dy + s * 0.2 * (1 - flap), rx, ry * flap, rot, 0, TAU); ctx.fill(); ctx.stroke();
+    }
+    ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, s * 0.62, s * 0.44, 0, 0, TAU); ctx.clip();
+    ctx.fillStyle = '#ffcf3d'; ctx.fillRect(-s, -s, s * 2, s * 2);
+    ctx.fillStyle = '#3a2a1e';
+    for (const sx of [-0.22, 0.12]) ctx.fillRect(sx * s, -s, s * 0.17, s * 2);
+    ctx.fillRect(-s * 0.7, -s, s * 0.14, s * 2);
+    ctx.restore();
+    ctx.strokeStyle = '#3a2a1e'; ctx.lineWidth = Math.max(1.2, s * 0.08);
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.62, s * 0.44, 0, 0, TAU); ctx.stroke();
+    ctx.fillStyle = '#3a2a1e'; ctx.beginPath(); ctx.moveTo(-s * 0.62, -s * 0.07); ctx.lineTo(-s * 0.84, 0); ctx.lineTo(-s * 0.62, s * 0.07); ctx.fill();
+    ctx.beginPath(); ctx.arc(s * 0.38, -s * 0.08, s * 0.08, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,130,130,0.6)'; ctx.beginPath(); ctx.arc(s * 0.42, s * 0.14, s * 0.07, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#3a2a1e'; ctx.lineWidth = Math.max(1, s * 0.07);
+    ctx.beginPath(); ctx.moveTo(s * 0.45, -s * 0.3); ctx.quadraticCurveTo(s * 0.62, -s * 0.62, s * 0.78, -s * 0.58); ctx.stroke();
+    ctx.beginPath(); ctx.arc(s * 0.79, -s * 0.58, s * 0.06, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  function drawMote(kind, x, y, z, t, seed) {
+    const r = (2 + z * 3) * U;
+    if (kind === 'rain') {
+      ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.2 * U;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 3 * U, y + 12 * U * z); ctx.stroke();
+    } else if (kind === 'firefly') {
+      ctx.globalAlpha *= 0.5 + 0.5 * Math.sin(t * 3 + seed * 5);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.2);
+      g.addColorStop(0, 'rgba(255,246,170,1)'); g.addColorStop(1, 'rgba(255,246,170,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.2, 0, TAU); ctx.fill();
+    } else if (kind === 'pollen') {
+      ctx.fillStyle = 'rgba(255,214,90,0.85)'; ctx.beginPath(); ctx.arc(x, y, r * 0.5, 0, TAU); ctx.fill();
+    } else {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(t * 0.8 + seed * 9);
+      ctx.fillStyle = kind === 'leaf' ? (seed > 3 ? '#e59a52' : '#d8b45a') : (seed > 3 ? '#ffc2d4' : '#ffffff');
+      ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.55, 0, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+  }
+  function textOut(text, x, y, color, px) {
+    ctx.font = `${px}px "Black Han Sans", sans-serif`;
+    ctx.lineJoin = 'round'; ctx.lineWidth = px * 0.22; ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = color; ctx.fillText(text, x, y);
+  }
+
   function draw(t) {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     // sky in the current zone's colors
-    const hsl = ([h, s, l], a = 1) => `hsla(${h}, ${s}%, ${l}%, ${a})`;
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, hsl(sky.top)); g.addColorStop(1, hsl(sky.bot));
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // two soft nebula clouds drifting slowly behind the stars
     const camY = cam ? cam.y : 0;
-    for (const [fx, fy, fr, k] of [[0.15, 0.3, 0.55, 'bot'], [0.85, 0.75, 0.5, 'top']]) {
-      const ny = ((fy * H - camY * 0.08) % (H * 1.6) + H * 1.6) % (H * 1.6) - H * 0.3;
-      const nx = fx * W + Math.sin(t * 0.07 + fy * 5) * 30 * U;
-      const [h, s, l] = sky[k];
-      const neb = ctx.createRadialGradient(nx, ny, 0, nx, ny, fr * Math.max(W, H));
-      // the clouds follow the same comfort limit as the sky
-      neb.addColorStop(0, hsl([h + 35, Math.min(45, s + 10), l + 12], 0.3)); neb.addColorStop(1, hsl([h + 35, s, l], 0));
-      ctx.fillStyle = neb; ctx.fillRect(0, 0, W, H);
+    const zone = zoneInfo(zoneOf(passed || 0));
+    // soft clouds, far behind (slow parallax), drifting sideways
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    for (const c of clouds) {
+      const span = H * 1.4, s = c.s * Math.max(W, 360 * U);
+      const cy = ((c.y * span - camY * c.z) % span + span) % span - H * 0.2;
+      const cx = (((c.x * W + t * 6 * U * (c.z * 10)) % (W + s * 4)) + (W + s * 4)) % (W + s * 4) - s * 2;
+      for (const [dx, dy, r] of [[0, 0, 1], [0.9, 0.15, 0.8], [-0.9, 0.2, 0.75], [0.4, -0.35, 0.7]]) {
+        ctx.beginPath(); ctx.arc(cx + dx * s, cy + dy * s, r * s, 0, TAU); ctx.fill();
+      }
     }
-    // parallax stars
-    for (const s of stars) {
-      const y = ((s.y - (cam ? cam.y : 0) * s.z * 0.25) % H + H) % H;
-      ctx.globalAlpha = 0.25 + 0.5 * s.z * (0.6 + 0.4 * Math.sin(t * 2 + s.t));
-      ctx.fillStyle = '#f6eefc';
-      ctx.fillRect(s.x, y, s.z * 2, s.z * 2);
+    // rolling hills at the bottom of the garden, left behind as the bee climbs
+    if (cam) {
+      const drop = (cam.y0 - camY) * 0.35;
+      for (const [col, base, amp, f] of [[zoneInfo(zoneOf(planets ? planets[0].n : 0)).hill[0], 0.84, 18, 0.012], [zoneInfo(zoneOf(planets ? planets[0].n : 0)).hill[1], 0.91, 14, 0.017]]) {
+        const top = H * base + drop;
+        if (top - amp * U > H) continue;
+        ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, H);
+        for (let x = 0; x <= W + 4; x += 4) ctx.lineTo(x, top + Math.sin(x / U * f + base * 9) * amp * U);
+        ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      }
+    }
+    // floating motes (petals, pollen, rain, leaves or fireflies, by zone), parallax and drifting down
+    const fall = zone.motes === 'rain' ? 260 : zone.motes === 'firefly' ? 6 : 22;
+    for (const m of motes) {
+      const y = ((m.y + t * fall * m.z * U - camY * m.z * 0.3) % H + H) % H;
+      const x = (m.x + Math.sin(t * 0.6 + m.t) * 14 * U * m.z + W) % W;
+      ctx.globalAlpha = 0.35 + 0.45 * m.z;
+      drawMote(zone.motes, x, y, m.z, t, m.t);
     }
     ctx.globalAlpha = 1;
     if (!planets) return;
@@ -1029,119 +1173,104 @@ function game() {
     ctx.save();
     ctx.translate(cam.shakeX, -cam.y + cam.shakeY);
 
-    // planets
+    // stems first, then the landing rings, then the flowers on top
+    for (const p of planets) drawStem(p);
     for (const p of planets) {
       const cur = p === player.planet;
-      const isNext = p.n === player.planet.n + 1;
-      // orbit ring
-      ctx.lineWidth = 2 * U;
-      ctx.setLineDash(cur ? [] : [6 * U, 8 * U]);
-      ctx.lineDashOffset = -t * 20;
-      ctx.strokeStyle = isNext ? 'rgba(255,179,107,0.75)' : 'rgba(246,238,252,0.22)';
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.orbitR * (1 + p.pop * 0.15), 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
-      // perfect band hint on next planet
-      if (isNext) {
-        ctx.strokeStyle = 'rgba(255,179,107,0.12)'; ctx.lineWidth = p.orbitR * 0.34;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.orbitR * 0.83, 0, Math.PI * 2); ctx.stroke();
-      }
-      // countdown arc on the current planet
+      const kind = cur ? 'cur' : p.n === player.planet.n + 1 ? 'next' : 'far';
+      drawRing(p, kind, t, p.orbitR * (1 + p.pop * 0.15));
+      // countdown arc on the current flower
       if (cur && inRun && player.mode === 'orbit' && p.life < 50 && !admin.noTimer) {
         const left = Math.max(0, 1 - player.timer / p.life);
-        ctx.strokeStyle = left < 0.3 ? '#ff6f91' : 'rgba(255,179,107,0.9)';
-        // the last 30% pulses so running out of time is easy to notice
-        ctx.lineWidth = 4 * U * (left < 0.3 && !calmFx() ? 1 + 0.35 * Math.abs(Math.sin(t * 9)) : 1); ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.orbitR + 9 * U, -Math.PI / 2, -Math.PI / 2 + left * Math.PI * 2); ctx.stroke();
+        const w = 4.5 * U * (left < 0.3 && !calmFx() ? 1 + 0.35 * Math.abs(Math.sin(t * 9)) : 1);
+        const arc = () => { ctx.beginPath(); ctx.arc(p.x, p.y, p.orbitR + 9 * U, -Math.PI / 2, -Math.PI / 2 + left * TAU); ctx.stroke(); };
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = w + 3 * U; arc();
+        ctx.strokeStyle = left < 0.3 ? '#e8534a' : '#f0a52c'; ctx.lineWidth = w; arc();
         ctx.lineCap = 'butt';
       }
-      // glow + body
-      const R = p.R * (1 + p.pop * 0.25);
-      const gl = ctx.createRadialGradient(p.x, p.y, R * 0.5, p.x, p.y, R * 2.4);
-      gl.addColorStop(0, p.hue[0] + '55'); gl.addColorStop(1, p.hue[0] + '00');
-      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(p.x, p.y, R * 2.4, 0, Math.PI * 2); ctx.fill();
-      const bg = ctx.createRadialGradient(p.x - R * 0.35, p.y - R * 0.4, R * 0.1, p.x, p.y, R);
-      bg.addColorStop(0, p.hue[0]); bg.addColorStop(1, p.hue[1]);
-      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, Math.PI * 2); ctx.fill();
-      // surface bands
-      ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, Math.PI * 2); ctx.clip();
-      ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = R * 0.18;
-      for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.ellipse(p.x, p.y + k * R * 0.45, R * 1.2, R * 0.12, Math.sin(p.spin) * 0.2, 0, Math.PI * 2); ctx.stroke(); }
-      ctx.restore();
-      if (p.ring) {
-        ctx.strokeStyle = 'rgba(246,238,252,0.45)'; ctx.lineWidth = 2 * U;
-        ctx.beginPath(); ctx.ellipse(p.x, p.y, R * 1.7, R * 0.45, -0.35, 0, Math.PI * 2); ctx.stroke();
-      }
     }
+    for (const p of planets) drawFlower(p.x, p.y, p.R * 1.05 * (1 + p.pop * 0.2), p.look, p.spin);
 
     // landing shockwaves
     for (const r of rings) {
       if (r.life > 1) continue; // delayed ring, not started yet
       const k = 1 - r.life;
-      ctx.globalAlpha = r.life * 0.7;
+      const rad = r.p.orbitR * (1 + k * (r.grow - 1));
+      ctx.globalAlpha = r.life * 0.8;
+      ctx.strokeStyle = 'rgba(90,58,26,0.25)'; ctx.lineWidth = 3 * U * r.life + 2.5;
+      ctx.beginPath(); ctx.arc(r.p.x, r.p.y, rad, 0, TAU); ctx.stroke();
       ctx.strokeStyle = r.color; ctx.lineWidth = 3 * U * r.life + 0.5;
-      ctx.beginPath(); ctx.arc(r.p.x, r.p.y, r.p.orbitR * (1 + k * (r.grow - 1)), 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(r.p.x, r.p.y, rad, 0, TAU); ctx.stroke();
     }
     ctx.globalAlpha = 1;
 
     // operator aim line
     if (admin.aim && inRun && player.mode === 'orbit') {
       const tx = -Math.sin(player.ang) * player.dir, ty = Math.cos(player.ang) * player.dir;
-      ctx.strokeStyle = 'rgba(122,240,200,0.7)'; ctx.lineWidth = 1.5 * U;
+      ctx.strokeStyle = 'rgba(47,158,110,0.8)'; ctx.lineWidth = 1.5 * U;
       ctx.setLineDash([4 * U, 6 * U]);
       ctx.beginPath(); ctx.moveTo(player.x, player.y); ctx.lineTo(player.x + tx * H, player.y + ty * H); ctx.stroke();
       ctx.setLineDash([]);
     }
 
-    // trail
+    // pollen trail: dots in the chosen colors, thin dark edge so even pale pollen reads on a pale sky
     const tc = TRAILS[trailIdx].c;
-    const heat = Math.min(combo || 0, 6) / 6; // 0..1, how hot the PERFECT streak is
+    const heat = Math.min(combo || 0, 6) / 6; // 0..1, how hot the SWEET streak is
     if (state !== 'over' || shake > 0) {
-      for (let i = 1; i < trail.length; i++) {
-        const a = i / trail.length;
-        ctx.strokeStyle = i % 2 ? tc[0] : tc[1];
-        ctx.globalAlpha = a * (0.8 + heat * 0.2);
-        ctx.lineWidth = a * 7 * U * (1 + heat * 0.5); ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(trail[i - 1].x, trail[i - 1].y); ctx.lineTo(trail[i].x, trail[i].y); ctx.stroke();
+      ctx.lineWidth = Math.max(1, 0.8 * U); ctx.strokeStyle = 'rgba(90,58,26,0.22)';
+      for (let i = 0; i < trail.length; i++) {
+        const a = (i + 1) / trail.length;
+        ctx.globalAlpha = 0.25 + a * 0.75;
+        ctx.fillStyle = tc[i % tc.length];
+        ctx.beginPath(); ctx.arc(trail[i].x, trail[i].y, (1.2 + a * 3.6) * U * (1 + heat * 0.45), 0, TAU); ctx.fill(); ctx.stroke();
       }
       ctx.globalAlpha = 1;
     }
-    // player
+    // the bee
     if (state !== 'over') {
-      const glowR = 18 * U * (1 + heat * 0.6 + (heat ? 0.08 * Math.sin(t * 8) : 0));
-      const pg = ctx.createRadialGradient(player.x, player.y, 0, player.x, player.y, glowR);
-      pg.addColorStop(0, tc[0] + 'cc'); pg.addColorStop(1, tc[0] + '00');
-      ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(player.x, player.y, glowR, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(player.x, player.y, 6 * U, 0, Math.PI * 2); ctx.fill();
+      if (heat) {
+        const glowR = 22 * U * (1 + heat * 0.5 + 0.08 * Math.sin(t * 8));
+        const pg = ctx.createRadialGradient(player.x, player.y, 0, player.x, player.y, glowR);
+        pg.addColorStop(0, 'rgba(255,236,150,0.75)'); pg.addColorStop(1, 'rgba(255,236,150,0)');
+        ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(player.x, player.y, glowR, 0, TAU); ctx.fill();
+      }
+      const ang = player.mode === 'fly' ? Math.atan2(player.vy, player.vx) : player.ang + player.dir * Math.PI / 2;
+      drawBee(player.x, player.y, 17 * U, ang, t);
     }
     // particles
     for (const pt of particles) {
       ctx.globalAlpha = Math.max(0, pt.life);
-      ctx.fillStyle = pt.c; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size * pt.life, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pt.c; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size * pt.life, 0, TAU); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    // floating text
+    // floating text, outlined in white so it reads over flowers and sky
     ctx.textAlign = 'center';
     for (const f of floaters) {
       ctx.globalAlpha = Math.min(1, f.life * 1.5);
-      ctx.fillStyle = f.color;
-      ctx.font = `${(f.big ? 26 : 20) * U}px "Black Han Sans", sans-serif`;
-      ctx.fillText(f.text, f.x, f.y);
+      // keep the words on screen when the flower sits near an edge
+      const px = (f.big ? 26 : 20) * U;
+      ctx.font = `${px}px "Black Han Sans", sans-serif`;
+      const half = ctx.measureText(f.text).width / 2 + 10 * U;
+      textOut(f.text, Math.min(W - half, Math.max(half, f.x)), f.y, f.color, px);
     }
     ctx.globalAlpha = 1;
     ctx.restore();
 
-    // zone banner: fades in and out in the upper third, never over the planets' center
+    // zone banner: fades in and out in the upper third, never over the flowers' center
     if (banner && state === 'play') {
-      const life = banner.life, a = Math.min(1, (2.6 - life) * 3, life * 1.5) * 0.85;
-      ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.fillStyle = '#f6eefc';
+      const life = banner.life, a = Math.min(1, (2.6 - life) * 3, life * 1.5) * 0.95;
+      ctx.globalAlpha = a; ctx.textAlign = 'center';
       ctx.font = `700 ${12 * U}px "Gothic A1", sans-serif`;
-      ctx.fillText(banner.title.split('').join(' '), W / 2, H * 0.28 - 30 * U);
-      ctx.font = `${34 * U}px "Black Han Sans", sans-serif`;
-      ctx.fillText(banner.name, W / 2, H * 0.28 + (calmFx() ? 0 : (1 - Math.min(1, (2.6 - life) * 3)) * 10 * U));
+      ctx.lineJoin = 'round'; ctx.lineWidth = 4 * U; ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+      const label = banner.title.split('').join(' ');
+      ctx.strokeText(label, W / 2, H * 0.28 - 30 * U);
+      ctx.fillStyle = '#d9761a'; ctx.fillText(label, W / 2, H * 0.28 - 30 * U);
+      textOut(banner.name, W / 2, H * 0.28 + (calmFx() ? 0 : (1 - Math.min(1, (2.6 - life) * 3)) * 10 * U), '#5a3a1a', 34 * U);
       ctx.globalAlpha = 1;
     }
 
-    if (flash > 0 && !calmFx()) { ctx.fillStyle = `rgba(255,179,107,${flash * 0.35})`; ctx.fillRect(0, 0, W, H); }
+    if (flash > 0 && !calmFx()) { ctx.fillStyle = `rgba(255,236,160,${flash * 0.4})`; ctx.fillRect(0, 0, W, H); }
   }
 
   // ---------- Wiring ----------
